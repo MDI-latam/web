@@ -930,6 +930,71 @@ html[lang="zh-Hans"] .bn b{font-family:"Noto Sans SC",sans-serif}
 
 
 
+
+/* ===== Cadena de confianza v3: un solo sistema, peso equilibrado ===== */
+.eco3 .elead{margin-top:14px;color:var(--lavanda-claro);font-size:clamp(17px,1.5vw,19px);max-width:52ch}
+.eco3 .hint{margin-top:22px}
+.kst{display:none;padding:16px 24px 0;font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--lavanda)}
+.k3.core .kst{position:relative;z-index:1;padding:18px 22px 0}
+.ch3{margin-top:48px;--cols:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1fr);--gap:22px}
+/* Recorrido */
+.trk{position:relative;display:grid;grid-template-columns:var(--cols);column-gap:var(--gap);align-items:center;padding-bottom:22px}
+.trk .tn,.trk .tv{position:relative;z-index:1}
+.trk .tn{grid-row:1;display:inline-flex;align-items:center;gap:10px;font:500 11.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--niebla);background:var(--tinta);padding-right:12px;justify-self:start}
+.trk .tn:nth-of-type(1){grid-column:1}.trk .tn:nth-of-type(2){grid-column:2}.trk .tn:nth-of-type(3){grid-column:3}
+.trk .tn i{width:9px;height:9px;border-radius:50%;background:var(--tinta);border:2px solid var(--lavanda)}
+.trk .tn.c i{background:var(--lavanda);box-shadow:0 0 0 4px color-mix(in srgb,var(--lavanda) 25%,transparent)}
+.trk .tv{grid-row:1;justify-self:end;font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--lavanda-claro);background:var(--tinta);padding:0 10px}
+.trk .tv:nth-of-type(1){grid-column:1}.trk .tv:nth-of-type(2){grid-column:2}
+.trk .tl{position:absolute;left:4px;right:0;top:5px;height:1px;background:linear-gradient(90deg,var(--lavanda),var(--linea) 60%,var(--lavanda))}
+.trk .wd{position:absolute;top:-3px;left:0;width:7px;height:7px;border-radius:50%;background:var(--lavanda-claro);box-shadow:0 0 10px var(--lavanda);animation:travel 5s linear infinite}
+.trk .wd.d2{animation-delay:-1.7s}.trk .wd.d3{animation-delay:-3.4s}
+/* Tres tarjetas, misma altura */
+.cols{display:grid;grid-template-columns:var(--cols);gap:var(--gap);align-items:stretch}
+.k3{background:var(--noche);border:1px solid var(--linea);border-radius:16px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.k3:not(.core)::after{content:"";position:absolute;right:-70px;top:-70px;width:200px;height:200px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--lavanda) 22%,transparent),transparent);pointer-events:none}
+.rw{flex:1;display:flex;flex-direction:column;justify-content:center;padding:22px 24px;border-top:1px solid var(--linea);transition:background .3s}
+.rw:first-child{border-top:0}.k3 .kst+.rw{border-top:0}
+.rw:hover,.rw.open{background:color-mix(in srgb,var(--lavanda) 6%,transparent)}
+.rw .xpb{gap:14px}
+.rw .xpb b{flex:1;min-width:0;font:600 19px/1.2 var(--sans);letter-spacing:-.015em;color:var(--niebla)}
+.rw .ric{width:44px;height:44px;flex:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.rw .xpc p{margin-top:10px;color:var(--lavanda-claro);font-size:14.5px;line-height:1.5}
+.chev{flex:none;width:9px;height:9px;border-right:1.5px solid var(--lavanda-claro);border-bottom:1.5px solid var(--lavanda-claro);transform:rotate(45deg) translate(-2px,-2px);transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+.xp.open .chev{transform:rotate(-135deg)}
+/* Logos monocromos: no compiten con el contenido; color al pasar */
+.lgs{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:16px}
+.lgs li{display:flex;align-items:center;height:22px}
+.lgs img{height:17px;width:auto;filter:brightness(0) invert(1);opacity:.62;transition:filter .3s,opacity .3s}
+.lgs .wm{font:600 15px/1 var(--sans);color:var(--niebla)!important;opacity:.62;transition:opacity .3s}
+.lgs .wm.sym{gap:6px}
+.lgs .wm.sym img{height:15px;opacity:1}
+.rw:hover .lgs img{opacity:.95}.rw:hover .lgs .wm{opacity:.95}
+/* Núcleo */
+.k3.core{border-color:color-mix(in srgb,var(--lavanda) 70%,transparent);background:#16152a;box-shadow:0 30px 70px -30px color-mix(in srgb,#4c48f7 55%,transparent)}
+.k3.core .cin{position:relative;z-index:1;padding:22px 22px 20px;display:flex;flex-direction:column;height:100%}
+.chd{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.chd .logo{height:24px;width:auto}
+.chd small{font:500 10px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lavanda-claro);text-align:right}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--tinta) 55%,transparent);border:1px solid color-mix(in srgb,var(--lavanda) 22%,transparent);backdrop-filter:blur(6px);transition:background .3s,border-color .3s,transform .3s}
+.tile img{width:34px;height:34px;flex:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45));transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.tile b{font:600 14px/1.2 var(--sans);color:var(--niebla)}
+.tile:hover{border-color:var(--lavanda)}
+.tile:hover img{transform:rotate(-8deg) scale(1.08)}
+.tile.on{background:color-mix(in srgb,var(--lavanda) 26%,transparent);border-color:var(--lavanda-claro)}
+.tile:focus-visible{outline:2px solid var(--lavanda-claro);outline-offset:2px}
+.tds{position:relative;margin-top:14px;min-height:64px;flex:1}
+.td{position:absolute;inset:0 0 auto 0;color:var(--lavanda-claro);font-size:14.5px;line-height:1.5;opacity:0;transform:translateY(6px);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.td.on{opacity:1;transform:none}
+.k3.core .where{margin-top:12px}
+@media (max-width:1080px){
+  .cols{grid-template-columns:1fr;max-width:560px}
+  .trk{display:none}
+  .kst{display:block}
+}
+@media (max-width:520px){.tiles{grid-template-columns:1fr}.chd small{text-align:left}}
+@media (prefers-reduced-motion:reduce){.trk .wd{display:none}}
 /* ===== Tocá y se abre ===== */
 .xpb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%}
 .xpb:focus-visible{outline:2px solid var(--lavanda);outline-offset:4px;border-radius:6px}
@@ -1270,9 +1335,12 @@ JS = r"""
     })();
   }
   var exf=document.querySelector('.explode');if(exf){exf.addEventListener('click',function(){exf.classList.toggle('show')})}
+  // Núcleo: elegir una tarea muestra su detalle
+  document.querySelectorAll('.k3.core').forEach(function(c){var ts=[].slice.call(c.querySelectorAll('.tile')),ds=[].slice.call(c.querySelectorAll('.td'));
+    ts.forEach(function(t,i){t.addEventListener('click',function(){ts.forEach(function(u,j){u.classList.toggle('on',j===i);u.setAttribute('aria-pressed',j===i)});ds.forEach(function(d,j){d.classList.toggle('on',j===i)})})})});
   // Tocá y se abre
   document.querySelectorAll('.xp>.xpb').forEach(function(b){b.addEventListener('click',function(){var x=b.parentNode,o=!x.classList.contains('open');
-    if(x.parentNode.classList.contains('caps')||x.parentNode.classList.contains('mlist')){[].forEach.call(x.parentNode.children,function(y){if(y!==x){y.classList.remove('open');var bb=y.querySelector(':scope>.xpb');if(bb)bb.setAttribute('aria-expanded','false')}})}
+    if(x.parentNode.classList.contains('caps')||x.parentNode.classList.contains('mlist')||x.parentNode.classList.contains('k3')){[].forEach.call(x.parentNode.children,function(y){if(y!==x){y.classList.remove('open');var bb=y.querySelector(':scope>.xpb');if(bb)bb.setAttribute('aria-expanded','false')}})}
     x.classList.toggle('open',o);b.setAttribute('aria-expanded',o)})});
   // Diagrama del flujo: el equipo recorre las estaciones
   var fl=document.querySelector('.flow');
@@ -1303,7 +1371,7 @@ JS = r"""
     gs.forEach(function(g){g.addEventListener('click',function(){pick(g.dataset.c);if(matchMedia('(max-width:860px)').matches)cb.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})})});
     pick(tabs[0].dataset.c);}
   // La luz del vidrio sigue al mouse
-  document.querySelectorAll('.hero,.band,.cn.core').forEach(function(sec){var f=sec.querySelector('.flute');if(!f||reduce)return;sec.addEventListener('pointermove',function(e){var b=sec.getBoundingClientRect();f.style.setProperty('--fx',((e.clientX-b.left)/b.width).toFixed(3))})});
+  document.querySelectorAll('.hero,.band,.k3.core').forEach(function(sec){var f=sec.querySelector('.flute');if(!f||reduce)return;sec.addEventListener('pointermove',function(e){var b=sec.getBoundingClientRect();f.style.setProperty('--fx',((e.clientX-b.left)/b.width).toFixed(3))})});
   // ===== Más animaciones =====
   // Títulos palabra por palabra y kicker que se dibuja
   if('IntersectionObserver' in window && !reduce){
@@ -1634,30 +1702,41 @@ def page(k):
     n = x["eco_n"]; e = x["eco_e"]
     E = ECO[k]
     def lg(grp): return "".join(f'<li title="{b[1]}">{logo_of(b[0])}</li>' for b in BRANDS if b[3] in grp)
-    caps = "".join(f'<li class="xp{" open" if i==0 else ""}" style="--k:{i}"><button type="button" class="xpb" aria-expanded="{"true" if i==0 else "false"}"><img src="{r}assets/ilus/{ic}.svg" alt="" aria-hidden="true"><b>{h}</b><i class="xi" aria-hidden="true"></i></button><div class="xpc"><div><span>{d}</span></div></div></li>' for i,(ic,h,d) in enumerate(E["caps"]))
-    def card(title, desc, logos="", img=""):
-        im = f'<img class="cim" src="{r}assets/ilus/{img}.svg" alt="" aria-hidden="true">' if img else ""
-        return f'<article class="cn xp{" dest" if img else ""}"><button type="button" class="xpb" aria-expanded="false">{im}<b>{title}</b><i class="xi" aria-hidden="true"></i></button>{logos}<div class="xpc"><div><p>{desc}</p></div></div></article>'
-    def wire(lbl, cls): return f'<div class="wire {cls}" aria-hidden="true"><span class="wl">{lbl}</span><i class="wt"></i><i class="wd"></i><i class="wd d2"></i><i class="wd d3"></i></div>'
-    SEC["ECO"] = f"""<section class="block eco2"><div class="wrap">
+    def row(title, desc, vis="", ic="", open_=False):
+        im = f'<img class="ric" src="{r}assets/ilus/{ic}.svg" alt="" aria-hidden="true">' if ic else ""
+        return (f'<div class="rw xp{" open" if open_ else ""}"><button type="button" class="xpb" aria-expanded="{"true" if open_ else "false"}">{im}<b>{title}</b><i class="chev" aria-hidden="true"></i></button>'
+                f'{vis}<div class="xpc"><div><p>{desc}</p></div></div></div>')
+    tiles = "".join(f'<button type="button" class="tile{" on" if i==0 else ""}" data-i="{i}" aria-pressed="{"true" if i==0 else "false"}"><img src="{r}assets/ilus/{ic}.svg" alt="" aria-hidden="true"><b>{h}</b></button>' for i,(ic,h,d) in enumerate(E["caps"]))
+    tdesc = "".join(f'<p class="td{" on" if i==0 else ""}" data-i="{i}">{d}</p>' for i,(ic,h,d) in enumerate(E["caps"]))
+    SEC["ECO"] = f"""<section class="block eco3"><div class="wrap">
   <span class="kicker">{x['eco_k']}</span>
   <h2>{x['eco_h']}</h2>
-  <p class="elead">{E['lead']}</p><span class="hint">{E['hint']}</span>
-  <div class="chain">
-    <div class="stg rv" style="--d:0"><span class="sn">{E['st'][0]}</span>
-      {card(E['fab'][0], E['fab'][1], f'<ul class="lg">{lg(("fab",))}</ul>')}
-      {card(E['op'][0], E['op'][1], f'<ul class="lg">{lg(("op","seg"))}</ul>')}
+  <p class="elead">{E['lead']}</p>
+  <div class="ch3 rv">
+    <div class="trk" aria-hidden="true">
+      <span class="tn"><i></i>{E['st'][0]}</span><span class="tv">{E['w1']} →</span>
+      <span class="tn c"><i></i>{E['st'][1]}</span><span class="tv">{E['w2']} →</span>
+      <span class="tn"><i></i>{E['st'][2]}</span>
+      <b class="tl"><i class="wd"></i><i class="wd d2"></i><i class="wd d3"></i></b>
     </div>
-    {wire(E['w1'],'w1')}
-    <div class="stg rv" style="--d:2"><span class="sn">{E['st'][1]}</span>
-      <article class="cn core">{FLUTE_CORE}<div class="cin">{LOGO}<small class="ctag">{E['core']}</small><ol class="caps">{caps}</ol><span class="where"><i></i>{E['where']}</span></div></article>
-    </div>
-    {wire(E['w2'],'w2')}
-    <div class="stg rv" style="--d:4"><span class="sn">{E['st'][2]}</span>
-      {card(E['user'][0], E['user'][1], img="celular")}
-      {card(E['baza'][0], E['baza'][1], img="bateria")}
+    <div class="cols">
+      <article class="k3"><span class="kst">{E['st'][0]}</span>
+        {row(E['fab'][0], E['fab'][1], f'<ul class="lgs">{lg(("fab",))}</ul>')}
+        {row(E['op'][0], E['op'][1], f'<ul class="lgs">{lg(("op","seg"))}</ul>')}
+      </article>
+      <article class="k3 core">{FLUTE_CORE}<span class="kst">{E['st'][1]}</span><div class="cin">
+        <div class="chd">{LOGO}<small>{E['core']}</small></div>
+        <div class="tiles" role="group">{tiles}</div>
+        <div class="tds">{tdesc}</div>
+        <span class="where"><i></i>{E['where']}</span>
+      </div></article>
+      <article class="k3"><span class="kst">{E['st'][2]}</span>
+        {row(E['user'][0], E['user'][1], ic="celular")}
+        {row(E['baza'][0], E['baza'][1], ic="bateria")}
+      </article>
     </div>
   </div>
+  <span class="hint">{E['hint']}</span>
 </div></section>
 """
     # --- Mapa ---
