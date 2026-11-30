@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><defs>
+ <filter id="grain" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="1.35" numOctaves="2" seed="7" result="n"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 9 -4.2" result="dots"/>
+  <feComposite in="SourceGraphic" in2="dots" operator="in"/>
+ </filter>
+ <filter id="grainS" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 7 -3.1" result="dots"/>
+  <feComposite in="SourceGraphic" in2="dots" operator="in"/>
+ </filter>
+ <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+ <linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D5D4ED"/><stop offset=".45" stop-color="#8382BE"/><stop offset="1" stop-color="#4D4B8B"/></linearGradient>
+ <linearGradient id="side" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4D4B8B"/><stop offset="1" stop-color="#2A2950"/></linearGradient>
+ <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d1c33"/><stop offset=".6" stop-color="#2A2950"/><stop offset="1" stop-color="#4D4B8B"/></linearGradient>
+ <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9F3E4"/><stop offset="1" stop-color="#A9A8DA"/></linearGradient>
+ <radialGradient id="shade" cx=".78" cy=".85" r=".9"><stop offset="0" stop-color="#13131C" stop-opacity="1"/><stop offset=".7" stop-color="#13131C" stop-opacity=".25"/><stop offset="1" stop-color="#13131C" stop-opacity="0"/></radialGradient>
+ <radialGradient id="hi" cx=".25" cy=".18" r=".55"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <radialGradient id="orb" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#F5F5F9"/><stop offset=".35" stop-color="#A9A8DA"/><stop offset=".75" stop-color="#4D4B8B"/><stop offset="1" stop-color="#2A2950"/></radialGradient>
+</defs><ellipse cx="120" cy="214" rx="78" ry="12" fill="#13131C" opacity=".55" filter="url(#soft)"/><g><circle cx="120" cy="116" r="86" fill="url(#orb)"/><g filter="url(#grain)"><circle cx="120" cy="116" r="86" fill="url(#shade)"/></g><g filter="url(#grainS)" opacity=".85"><circle cx="120" cy="116" r="86" fill="url(#hi)"/></g></g><ellipse cx="120" cy="116" rx="120" ry="26" fill="none" stroke="#A9A8DA" stroke-width="5" opacity=".7" transform="rotate(-18 120 116)"/></svg>
