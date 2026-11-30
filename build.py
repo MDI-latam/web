@@ -1376,6 +1376,23 @@ html[lang="zh-Hans"] .marq span{font-family:"Noto Sans SC",sans-serif}
 .sn2 .sy a,.sn2 .sx a,.cinfo a,.contact .direct a,.isnot a,.mlink,.consent a,.abp a{color:#A9A8DA;border-bottom:0;text-decoration:none;background:none;transition:color .25s}
 .sn2 .sy a:hover,.cinfo a:hover,.contact .direct a:hover,.mlink:hover,.consent a:hover,.abp a:hover{color:var(--niebla)}
 
+/* Qué somos: cada idea con su ilustración 3D, sin chips ni reglas */
+.sn2 .sy li{border-top:0;padding-top:0;display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;align-items:start}
+.sn2 .sy li::before{display:none}
+.sn2 .sy .sic{width:64px;height:64px;filter:drop-shadow(0 10px 16px rgba(0,0,0,.5));animation:flt 6s ease-in-out infinite alternate;animation-delay:calc(var(--k)*-2s)}
+.sn2 .sy li span{padding-top:6px}
+.sn2 .sy li:hover .sic{transform:scale(1.06)}
+@media (max-width:860px){.sn2 .sy li{grid-template-columns:52px minmax(0,1fr);gap:14px}.sn2 .sy .sic{width:52px;height:52px}.sn2 .sy li span{padding-top:4px}}
+/* separador de la franja: punto, no chip */
+.marq i{width:clamp(10px,1.1vw,14px);height:clamp(10px,1.1vw,14px);border-radius:50%;background:var(--tinta);transform:none}
+@media (prefers-reduced-motion:reduce){.sn2 .sy .sic{animation:none}}
+
+@media (min-width:861px){.sn2 .sy li{grid-template-columns:1fr;gap:14px}.sn2 .sy li span{padding-top:0}.sn2 .sy .sic{width:60px;height:60px}}
+.mv>div::before{display:none}
+.mv>div{padding-top:0}
+.mv .sl{display:inline-flex;align-items:center;gap:10px}
+.mv .sl::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lavanda);box-shadow:0 0 0 4px color-mix(in srgb,var(--lavanda) 20%,transparent)}
+
 """
 
 JS = r"""
@@ -1692,7 +1709,7 @@ def page(k):
 </div></section>
 
 """
-    is_sp = "".join(f'<li><span>{x_}</span></li>' for x_ in t["is_list"])
+    is_sp = "".join(f'<li style="--k:{j}"><img class="sic" src="{r}assets/ilus/{ic}.svg" alt="" aria-hidden="true"><span>{x_}</span></li>' for j,(ic,x_) in enumerate(zip(["escudo","chip","engranaje"], t["is_list"])))
     no_sp = "".join(f'<li><span>{x_}</span></li>' for x_ in t["isnot_list"])
     SEC["ABOUT"] = f"""<section class="block about3" id="{ids[0]}"><div class="wrap">
   {sheet(0)}
