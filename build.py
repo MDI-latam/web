@@ -931,6 +931,29 @@ html[lang="zh-Hans"] .bn b{font-family:"Noto Sans SC",sans-serif}
 
 
 
+
+/* ===== Panel de país v2: mismo sistema que la cadena ===== */
+.cpanel{padding:26px 26px 22px;border-radius:16px}
+.cpanel h3{font:600 26px/1.1 var(--sans);letter-spacing:-.02em}
+.caddr{display:flex;align-items:flex-start;gap:12px;margin-top:14px;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--lavanda) 10%,transparent);border:1px solid color-mix(in srgb,var(--lavanda) 22%,transparent)}
+.caddr svg{width:20px;height:20px;flex:none;color:var(--lavanda-claro);margin-top:2px}
+.caddr span{font-size:16.5px;color:var(--niebla);line-height:1.35}
+.caddr small{display:block;font:500 10.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lavanda-claro);margin-bottom:3px}
+.cpanel .lbl{margin:22px 0 4px}
+.cpanel .lgs{margin-top:10px;gap:12px 22px}
+.cpanel .lgs li{opacity:0;transform:translateY(6px);animation:popin .5s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--k,0)*.05s + .1s)}
+.cpanel:hover .lgs img,.cpanel:hover .lgs .wm{opacity:.9}
+/* Fotos + mapa en un solo bloque */
+.cmedia{margin-top:22px;border-radius:14px;overflow:hidden;border:1px solid var(--linea);background:var(--tinta)}
+.cstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.cstrip img{width:100%;height:128px;object-fit:cover;display:block;filter:saturate(.85);transition:filter .4s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.cstrip img:hover{filter:saturate(1.05);transform:scale(1.04)}
+.cmap2{position:relative;border-top:2px solid var(--tinta)}
+.cmap2 iframe{display:block;width:100%;height:230px;border:0;filter:invert(.92) hue-rotate(195deg) saturate(.55) brightness(.92) contrast(.95)}
+.cmap2::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 60%,color-mix(in srgb,var(--tinta) 70%,transparent));mix-blend-mode:multiply}
+.cmap2 .mlink{position:absolute;z-index:2;right:12px;bottom:12px;margin:0;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--lavanda) 50%,transparent);background:color-mix(in srgb,var(--tinta) 82%,transparent);backdrop-filter:blur(8px);color:var(--niebla);font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:background .25s,border-color .25s}
+.cmap2 .mlink:hover{background:var(--lavanda);color:var(--tinta);border-color:var(--lavanda)}
+@media (max-width:520px){.cstrip img{height:96px}.cmap2 iframe{height:200px}}
 /* ===== Cadena de confianza v3: un solo sistema, peso equilibrado ===== */
 .eco3 .elead{margin-top:14px;color:var(--lavanda-claro);font-size:clamp(17px,1.5vw,19px);max-width:52ch}
 .eco3 .hint{margin-top:22px}
@@ -1396,7 +1419,7 @@ JS = r"""
   // Luz que sigue al mouse
   if(!reduce&&matchMedia('(pointer:fine)').matches){document.addEventListener('pointermove',function(e){var c=e.target.closest&&e.target.closest('.panel,.cpanel,.leader,.ticket');if(!c)return;var b=c.getBoundingClientRect();c.style.setProperty('--mx2',(e.clientX-b.left)+'px');c.style.setProperty('--my2',(e.clientY-b.top)+'px')})}
   // Logos y fotos del panel de país: orden de entrada
-  document.querySelectorAll('.cpanel').forEach(function(p){p.querySelectorAll('.plogos li,.cphotos img').forEach(function(x,i){x.style.setProperty('--k',i)})});
+  document.querySelectorAll('.cpanel').forEach(function(p){p.querySelectorAll('.lgs li,.cstrip img').forEach(function(x,i){x.style.setProperty('--k',i)})});
   document.querySelectorAll('.map .ctry').forEach(function(g){[].forEach.call(g.querySelectorAll('circle'),function(c){c.style.setProperty('--j',+c.getAttribute('cy'))})});
   // Fotos del laboratorio ampliadas
   var lb=document.querySelector('.lbox'),zs=[].slice.call(document.querySelectorAll('.gallery .zoom')),zi=0;
@@ -1479,9 +1502,12 @@ def page(k):
             mapf = f'<iframe title="{nm}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={q}&output=embed"></iframe><a class="mlink" href="https://www.google.com/maps/search/?api=1&query={q}" target="_blank" rel="noopener">{x["map_open"]} ↗</a>'
         else:
             mapf = ""
-        body = (f'<small class="lbl">{x["map_partners"]}</small><ul class="plogos">{parts}</ul>' if parts else "") + \
-               (f'<small class="lbl">{x["map_lab"]} · {x["map_addr"]}</small><p class="addr">{addr}</p>' if addr else "") + \
-               (f'<div class="cphotos">{photos}</div>' if photos else "") + (f'<div class="cmap">{mapf}</div>' if mapf else "")
+        PIN = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15z"/><circle cx="8" cy="6.5" r="1.8"/></svg>'
+        media = ""
+        if photos or mapf:
+            media = f'<div class="cmedia">' + (f'<div class="cstrip">{photos}</div>' if photos else "") + (f'<div class="cmap2">{mapf}</div>' if mapf else "") + '</div>'
+        body = (f'<p class="caddr">{PIN}<span><small>{x["map_lab"]}</small>{addr}</span></p>' if addr else "") + \
+               (f'<small class="lbl">{x["map_partners"]}</small><ul class="lgs">{parts}</ul>' if parts else "") + media
         if not (parts and addr):
             body += f'<p class="csoon">{x["map_soon"]}</p><a class="btn btn-ghost btn-sm" href="#{ids[3]}">{t["cta1"]} {ARROW}</a>'
         return f'<div class="cpanel" id="cp-{c["code"]}" role="tabpanel" aria-labelledby="ct-{c["code"]}"{"" if first else " hidden"}><h3>{nm}</h3>{body}</div>'
