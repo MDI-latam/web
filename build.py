@@ -1372,6 +1372,10 @@ html[lang="zh-Hans"] .marq span{font-family:"Noto Sans SC",sans-serif}
 .mv>div::before{background:color-mix(in srgb,var(--lavanda) 45%,transparent)}
 .sn2>div{padding-top:0}
 
+/* enlaces en texto: color, sin subrayado (sistema) */
+.sn2 .sy a,.sn2 .sx a,.cinfo a,.contact .direct a,.isnot a,.mlink,.consent a,.abp a{color:#A9A8DA;border-bottom:0;text-decoration:none;background:none;transition:color .25s}
+.sn2 .sy a:hover,.cinfo a:hover,.contact .direct a:hover,.mlink:hover,.consent a:hover,.abp a:hover{color:var(--niebla)}
+
 """
 
 JS = r"""
