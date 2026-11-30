@@ -924,6 +924,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:80;pointer-events:none;
 .explode .fl1{width:34%;left:-22%;top:4%;z-index:-1;opacity:.9;animation-duration:9s,1s}
 .explode .fl2{width:24%;right:-10%;top:30%;animation-delay:-2s,1.6s}
 .explode .fl3{width:20%;left:-24%;bottom:24%;animation-delay:-4s,1.9s}
+@media (min-width:981px) and (max-width:1280px){.hero h1{font-size:clamp(34px,4.1vw,62px)}.explode .fl1{width:24%;left:-6%;top:-6%}.explode .fl3{left:-10%;bottom:30%}}
 @keyframes flt{from{transform:translateY(-10px) rotate(-4deg)}to{transform:translateY(12px) rotate(5deg)}}
 @media (max-width:760px){.explode .fl1{width:22%;left:auto;right:-4%;top:-2%}.explode .fl2{right:-2%;top:44%}.explode .fl3{left:auto;right:4%;bottom:6%}}
 /* Franja con texto corriendo (estilo deepo) */
