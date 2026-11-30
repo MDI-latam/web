@@ -1004,6 +1004,13 @@ html[lang="zh-Hans"] .marq span{font-family:"Noto Sans SC",sans-serif}
 .mv .sl{display:inline-flex;align-items:center;gap:10px}
 .mv .sl::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lavanda);box-shadow:0 0 0 4px color-mix(in srgb,var(--lavanda) 20%,transparent)}
 
+/* Sistema: el punto reemplaza al rombito en todo el sitio */
+.kicker::before{width:7px;height:7px;border-radius:50%;transform:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--lavanda) 20%,transparent);margin-left:4px;flex:none}
+.js .kicker.kin::before{transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.js .kicker.kin.in::before{transform:scale(1)}
+.flow .pkt{border-radius:50%;transform:translateX(-50%)}
+.isnot .yes li::before{width:7px;height:7px;border-radius:50%;transform:none}
+
 </style>
 </head>
 <body class="v-a">
