@@ -58,7 +58,7 @@ MARQUEE = {
 
 # La cadena de confianza: quién nos confía los equipos, qué hacemos y a dónde vuelven
 ECO = {
- "es": {"hint":"Tocá cada bloque para ver más","hint_flow":"Tocá cada paso para ver el detalle","lead":"Así llega un celular a nuestro laboratorio y así vuelve a manos de su dueño.",
+ "es": {"state":"Recibimos cada equipo, lo diagnosticamos, lo reparamos y lo devolvemos con su historial.","to_proc":"Ver el proceso completo","hint":"Tocá cada bloque para ver más","hint_flow":"Tocá cada paso para ver el detalle","lead":"Así llega un celular a nuestro laboratorio y así vuelve a manos de su dueño.",
    "st":["Origen","Operación","Destino"],
    "fab":("Fabricantes","Nos certifican como su centro de servicio posventa oficial."),
    "op":("Operadoras y aseguradora","Nos derivan los equipos de sus clientes y de sus planes de protección."),
@@ -69,7 +69,7 @@ ECO = {
    "user":("Usuario final","Recibe su celular funcionando, con historial de reparación y garantía de la marca."),
    "brand":("Marcas y aseguradora","Reciben el cierre de cada orden con su historial completo, disponible para auditoría."),
  },
- "en": {"hint":"Tap each block to learn more","hint_flow":"Tap each step to see the details","lead":"How a phone reaches our lab, and how it gets back to its owner.",
+ "en": {"state":"We receive each device, diagnose it, repair it and return it with its record.","to_proc":"See the full process","hint":"Tap each block to learn more","hint_flow":"Tap each step to see the details","lead":"How a phone reaches our lab, and how it gets back to its owner.",
    "st":["Origin","Operation","Destination"],
    "fab":("Manufacturers","Certify us as their official after-sales service center."),
    "op":("Carriers and insurer","Send us their customers' and protection plans' devices."),
@@ -80,7 +80,7 @@ ECO = {
    "user":("End user","Gets their phone back working, with a repair record and the brand's warranty."),
    "brand":("Brands and insurer","Receive each closed order with its full record, available for audit."),
  },
- "zh": {"hint":"点击每个模块了解更多","hint_flow":"点击每个步骤查看详情","lead":"手机如何送达我们的实验室，又如何回到用户手中。",
+ "zh": {"state":"我们接收每台设备，进行诊断、维修，并连同记录一并交还。","to_proc":"查看完整流程","hint":"点击每个模块了解更多","hint_flow":"点击每个步骤查看详情","lead":"手机如何送达我们的实验室，又如何回到用户手中。",
    "st":["来源","运营","去向"],
    "fab":("制造商","认证我们为其官方售后服务中心。"),
    "op":("运营商与保险公司","将客户及保障计划的设备交由我们处理。"),
@@ -151,8 +151,8 @@ T = {
   "who_lead": "MDI no repara teléfonos. Sostiene la promesa de otras marcas.",
   "who_p": "MDI Latam opera laboratorios de diagnóstico, reparación y logística de celulares que funcionan como centro de servicio posventa oficial de los fabricantes, en Argentina y Chile, y como socio operativo de operadoras, aseguradoras y programas de protección.",
   "is_t": "Qué somos", "isnot_t": "Qué no somos",
-  "is_list": ["Partner oficial de los fabricantes: infraestructura técnica certificada para celulares.","Un operador B2B de diagnóstico, reparación y logística con trazabilidad total.","Un empleador técnico de referencia que forma y certifica talento."],
-  "isnot_list": ["Un local de reparaciones de mostrador.","Un proveedor genérico intercambiable por precio.","Un taller: trabajamos en <a href=\"#laboratorio\">laboratorios exclusivos</a>."],
+  "is_list": ["Partner oficial de los fabricantes: infraestructura técnica certificada para celulares.","<a href=\"#laboratorio\">Laboratorios exclusivos</a> de diagnóstico, reparación y logística, con trazabilidad total.","Un empleador técnico de referencia que forma y certifica talento."],
+  "isnot_list": ["Un local de reparaciones de mostrador.","Un proveedor genérico intercambiable por precio.","Un taller. Trabajamos en <a href=\"#laboratorio\">laboratorios exclusivos</a>."],
   "f_type": "Tipo de consulta", "f_type_opts": ["Marca / fabricante","Operadora","Aseguradora","Programa de protección","Otro"],
   "c_email": "Correo", "c_loc": "Ubicación", "c_loc_v": "Buenos Aires, Argentina · Chile",
   "sec": ["Quiénes somos","Método","Proceso","Contacto"],
@@ -224,8 +224,8 @@ T = {
   "who_lead": "We don't just repair phones. We uphold other brands' promises.",
   "who_p": "MDI Latam runs diagnostics, repair and logistics labs for mobile phones that operate as the manufacturers' official after-sales service center in Argentina and Chile, and as an operating partner for carriers, insurers and protection programs.",
   "is_t": "What we are", "isnot_t": "What we're not",
-  "is_list": ["The manufacturers' official partner: certified technical infrastructure for mobile phones.","A B2B operator for diagnostics, repair and logistics with full traceability.","A benchmark technical employer that trains and certifies talent."],
-  "isnot_list": ["A walk-in repair shop.","A generic supplier chosen on price alone.","A workshop: we work in <a href=\"#lab\">dedicated labs</a>."],
+  "is_list": ["The manufacturers' official partner: certified technical infrastructure for mobile phones.","<a href=\"#lab\">Dedicated labs</a> for diagnostics, repair and logistics, with full traceability.","A benchmark technical employer that trains and certifies talent."],
+  "isnot_list": ["A walk-in repair shop.","A generic supplier chosen on price alone.","A workshop. We work in <a href=\"#lab\">dedicated labs</a>."],
   "f_type": "Inquiry type", "f_type_opts": ["Brand / manufacturer","Carrier","Insurer","Protection program","Other"],
   "c_email": "Email", "c_loc": "Location", "c_loc_v": "Buenos Aires, Argentina · Chile",
   "sec": ["Who we are","Method","Process","Contact"],
@@ -302,7 +302,7 @@ T["zh"] = {
   "who_lead": "我们不只是维修手机，我们守护的是品牌的承诺。",
   "who_p": "MDI Latam 运营专注手机诊断、维修与物流的实验室，在阿根廷和智利担任制造商的官方售后服务中心，也是运营商、保险公司和保障计划的运营合作伙伴。",
   "is_t": "我们是", "isnot_t": "我们不是",
-  "is_list": ["制造商的官方合作伙伴：面向手机的认证技术基础设施。","提供诊断、维修与物流、全程可追溯的 B2B 运营商。","培养并认证技术人才的标杆雇主。"],
+  "is_list": ["制造商的官方合作伙伴：面向手机的认证技术基础设施。","<a href=\"#shiyanshi\">专属实验室</a>，提供诊断、维修与物流，全程可追溯。","培养并认证技术人才的标杆雇主。"],
   "isnot_list": ["面向散客的维修门店。","只拼价格、可随意替换的普通供应商。","普通作坊：我们在<a href=\"#shiyanshi\">专属实验室</a>中工作。"],
   "f_type": "咨询类型", "f_type_opts": ["品牌 / 制造商","运营商","保险公司","保障计划","其他"],
   "c_email": "邮箱", "c_loc": "地址", "c_loc_v": "阿根廷 布宜诺斯艾利斯 · 智利",
@@ -409,7 +409,7 @@ def latam_map(cls=""):
     return f'<svg class="map {cls}" viewBox="0 0 {W:.0f} {H:.0f}" role="img" aria-label="Latinoamérica · Argentina y Chile"><g class="dots">{dots}</g><g class="ba pin" data-c="ar" transform="translate({bx:.0f} {by:.0f})"><circle class="r1" r="14"/><circle class="r2" r="14"/><circle class="c" r="7"/></g><g class="ba pin" data-c="cl" transform="translate({cx:.0f} {cy:.0f})"><circle class="r1" r="14"/><circle class="r2" r="14"/><circle class="c" r="7"/></g></svg>', (bx/W*100, by/H*100)
 
 # Posición de cada etiqueta sobre el render (en % de la imagen): punto de la pieza
-CALLOUT_POS = [(36,11),(38,25),(42,47),(36,84)]
+CALLOUT_POS = [(64,9),(68,25),(72,47),(62,85)]
 
 CSS = r"""
 :root{
@@ -1320,6 +1320,58 @@ html[lang="zh-Hans"] .marq span{font-family:"Noto Sans SC",sans-serif}
 .proof .brands a{padding:0 10px}.proof .brands img{height:calc(23px*var(--lf,1));max-width:92%}.proof .brands .wm.sym{font-size:15px;gap:6px}
 .bl img{height:calc(30px*var(--lf,1))}
 @media (max-width:420px){.lgs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ===== Quiénes somos (editorial) ===== */
+.about3 .ab1{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:end;margin-top:22px}
+.about3 .ablead{font:600 clamp(30px,4.2vw,56px)/1.04 var(--mono);letter-spacing:-.035em;max-width:16ch;margin:0}
+.about3 .abp{color:var(--lavanda-claro);font-size:clamp(16.5px,1.35vw,18.5px);line-height:1.6;max-width:46ch;padding-left:22px;border-left:1px solid var(--lavanda)}
+.sl{display:block;font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--lavanda);margin-bottom:18px}
+.sn2{display:grid;margin-top:clamp(56px,7vw,96px)}
+.sn2>div{padding:28px 0 6px}
+.sn2{grid-template-columns:1fr}
+.sn2 .sy ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.sn2 .sy li{display:block;padding-top:16px;border-top:2px solid color-mix(in srgb,var(--lavanda) 45%,transparent)}
+.sn2 .sy a{color:var(--niebla);text-decoration:none;border-bottom:1.5px solid var(--lavanda)}
+.sn2 .sy a:hover{color:var(--lavanda-claro)}
+.sn2 .sx{padding-left:clamp(20px,4vw,56px)}
+.sn2 ul{list-style:none;display:grid;gap:16px}
+.sn2 li{font:500 clamp(18px,1.7vw,22px)/1.3 var(--sans);letter-spacing:-.015em}
+.sn2 .sy li{color:var(--niebla)}
+.sn2 .sx li{color:var(--gris)}
+.sn2 .sx li span{background:linear-gradient(var(--lavanda),var(--lavanda)) 0 58%/0 1.5px no-repeat;transition:background-size .9s cubic-bezier(.7,0,.2,1)}
+.sn2.in .sx li span{background-size:100% 1.5px}
+.sn2.in .sx li:nth-child(2) span{transition-delay:.25s}.sn2.in .sx li:nth-child(3) span{transition-delay:.5s}
+.sn2 .sx a{color:var(--niebla);text-decoration:none;border-bottom:1px solid var(--lavanda);background:none}
+.sn2 .sy li span{display:inline}
+.sn2 .sy li::before{content:"";display:block;width:12px;height:8px;margin-bottom:14px;background:var(--lavanda);transform:skewX(-8deg)}
+.sn2.in .sy li{animation:popin .7s cubic-bezier(.2,.8,.2,1) both}.sn2.in .sy li:nth-child(2){animation-delay:.12s}.sn2.in .sy li:nth-child(3){animation-delay:.24s}
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);margin-top:clamp(56px,7vw,88px)}
+.mv>div{position:relative;padding-top:22px}
+.mv>div::before{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:linear-gradient(90deg,var(--lavanda),transparent);transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
+.mv>div.in::before{transform:scaleX(1)}
+.mv p{font:400 clamp(18px,1.6vw,21px)/1.5 var(--sans);color:var(--niebla);letter-spacing:-.01em}
+@media (max-width:860px){.about3 .ab1,.mv,.sn2 .sy ul{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.sn2 .sx li span{background-size:100% 1.5px}.mv>div::before{transform:none}}
+/* Cadena: centro con una frase y enlace al proceso */
+.cstate{margin-top:20px;font:500 clamp(18px,1.6vw,21px)/1.4 var(--sans);letter-spacing:-.015em;color:var(--niebla);flex:1}
+.clink{align-self:flex-start;margin-top:18px;display:inline-flex;gap:8px;align-items:center;padding:10px 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--lavanda) 60%,transparent);background:color-mix(in srgb,var(--tinta) 55%,transparent);backdrop-filter:blur(6px);color:var(--niebla);text-decoration:none;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;transition:background .25s,color .25s}
+.clink:hover{background:var(--lavanda);color:var(--tinta)}
+.clink span{transition:transform .3s}.clink:hover span{transform:translateY(3px)}
+/* callouts a la derecha: aparecen al pasar el mouse, lejos del titulo */
+.explode .co{right:-6%;width:auto;flex-direction:row-reverse}
+.explode .co b{transform:translateX(-12px)}
+.explode .co::after{transform-origin:left}
+.explode .co span.pt{right:auto;left:-4px}
+.explode .fl{transition:opacity .35s ease}
+.explode:hover .fl,.explode.show .fl{opacity:0!important}
+.explode .ehint{right:0}
+@media (max-width:760px){.explode .co{right:0}}
+
+/* sistema de recursos unificado: chip = marcador, regla = separador, punto = interacción */
+.marq i{animation:none;width:clamp(16px,2vw,26px);height:clamp(10px,1.25vw,16px);padding:0;margin:0 clamp(18px,2.4vw,36px);background:var(--lavanda);transform:skewX(-8deg);vertical-align:middle;display:inline-block}
+.mv>div::before{background:color-mix(in srgb,var(--lavanda) 45%,transparent)}
+.sn2>div{padding-top:0}
+
 """
 
 JS = r"""
@@ -1510,7 +1562,7 @@ def page(k):
     # Galería de laboratorios (fotos reales)
     gallery = "".join(f'<figure class="g" style="--d:{i}"><a href="{r}assets/{ph}" class="zoom" data-cap="{cap}"><img src="{r}assets/{ph}" alt="{cap}" loading="lazy"></a><figcaption>{cap}</figcaption></figure>' for i,(ph,cap) in enumerate(zip(LAB_PHOTOS, t["lab_caps"])))
     FLUTE_CORE = '<div class="flute fc" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><div class="ribs">' + '<span></span>'*8 + '</div></div>'
-    marq = "".join(f'<span>{w}</span><i>✱</i>' for w in MARQUEE[k])
+    marq = "".join(f'<span>{w}</span><i></i>' for w in MARQUEE[k])
     pills = "".join(f'<span class="pill p{i}"><img src="{r}assets/{ph}" alt="" loading="lazy"></span>' for i,ph in enumerate(KIT_PHOTOS[:3]))
     # Países
     def country_panel(c, first):
@@ -1546,7 +1598,7 @@ def page(k):
     tlog = f'<div class="tlog" aria-hidden="true"><b>{t["log_label"]}</b><div class="tl"><div class="tt">{log_items}{log_items}</div></div></div>'
     robots = '<meta name="robots" content="noindex, nofollow">' if NOINDEX else ""
     nav = "".join(f'<a href="{h}">{l}</a>' for h,l in t["nav"])
-    callouts = "".join(f'<span class="co" style="top:{y}%;width:{x}%;--i:{i}"><b>{n}</b><span class="pt" aria-hidden="true"></span></span>' for i,((n,c),(x,y)) in enumerate(zip(t["callouts"], CALLOUT_POS)))
+    callouts = "".join(f'<span class="co" style="top:{y}%;left:{x}%;--i:{i}"><b>{n}</b><span class="pt" aria-hidden="true"></span></span>' for i,((n,c),(x,y)) in enumerate(zip(t["callouts"], CALLOUT_POS)))
     principles = "".join(f'<article class="card rv" style="--d:{n%2}"><div class="img"><img src="{r}assets/{PHOTOS[ic]}" alt="" loading="lazy"></div><div class="body"><div class="ic" aria-hidden="true">{ICONS[ic]}</div><h3>{h}</h3><p>{p}</p></div></article>' for n,(ic,h,p) in enumerate(t["principles"]))
     steps = "".join(f'<li class="rv" style="--d:{min(i,1)}"><div class="art" aria-hidden="true">{STEP_ART[i]}</div><div><span class="n">0{i+1}</span><h3>{h}</h3><p>{p}</p></div></li>' for i,(h,p) in enumerate(t["steps"]))
     tk = ""
@@ -1622,7 +1674,6 @@ def page(k):
     SEC["BANNERS"] = f"""<section class="banners" aria-roledescription="carousel" aria-label="{t['brands_label']}"><div class="wrap">
   <div class="bstage">{banners}</div>
   <div class="bdots">{ban_dots}</div>
-  <dl class="stats">{stats}</dl>
 </div></section>
 """
     SEC["LAB"] = f"""<div class="marq" aria-hidden="true"><div class="mq">{marq}{marq}</div></div>
@@ -1637,23 +1688,20 @@ def page(k):
 </div></section>
 
 """
-    SEC["ABOUT"] = f"""<section class="block" id="{ids[0]}"><div class="wrap">
+    is_sp = "".join(f'<li><span>{x_}</span></li>' for x_ in t["is_list"])
+    no_sp = "".join(f'<li><span>{x_}</span></li>' for x_ in t["isnot_list"])
+    SEC["ABOUT"] = f"""<section class="block about3" id="{ids[0]}"><div class="wrap">
   {sheet(0)}
-  <h2>{t['about_h2']}</h2>
-  <div class="who rv">
-    <p class="lead">{t['who_lead']}</p>
-    <p>{t['who_p']}</p>
+  <div class="ab1">
+    <h2 class="ablead">{t['who_lead']}</h2>
+    <p class="abp rv">{t['who_p']}</p>
   </div>
-  <div class="isnot">
-    <div class="panel rv"><span class="tag">{t['is_t']}</span><ul class="yes">{is_li}</ul></div>
-    <div class="panel rv"><span class="tag">{t['isnot_t']}</span><ul class="no">{isnot_li}</ul></div>
+  <div class="sn2 rv">
+    <div class="sy"><ul>{is_sp}</ul></div>
   </div>
-  <div class="about">
-    <div class="stack">
-      <div class="panel rv"><span class="tag">{t['mision_t']}</span><p>{t['mision']}</p></div>
-      <div class="panel rv"><span class="tag">{t['vision_t']}</span><p>{t['vision']}</p></div>
-    </div>
-    <div class="panel ficha rv"><span class="tag">{t['ficha_t']}</span><dl>{ficha}</dl></div>
+  <div class="mv">
+    <div class="rv"><span class="sl">{t['mision_t']}</span><p>{t['mision']}</p></div>
+    <div class="rv" style="--d:1"><span class="sl">{t['vision_t']}</span><p>{t['vision']}</p></div>
   </div>
 </div></section>
 
@@ -1769,13 +1817,13 @@ def page(k):
     </div>
     <div class="cols">
       <article class="k3"><span class="kst">{E['st'][0]}</span>
-        {row(E['fab'][0], E['fab'][1], f'<ul class="lgs">{lg(("fab",))}</ul>')}
-        {row(E['op'][0], E['op'][1], f'<ul class="lgs">{lg(("op","seg"))}</ul>')}
+        {row(E['fab'][0], E['fab'][1], ic="escudo")}
+        {row(E['op'][0], E['op'][1], ic="caja")}
       </article>
       <article class="k3 core">{FLUTE_CORE}<span class="kst">{E['st'][1]}</span><div class="cin">
         <div class="chd">{LOGO}<small>{E['core']}</small></div>
-        <div class="tiles" role="group">{tiles}</div>
-        <div class="tds">{tdesc}</div>
+        <p class="cstate">{E['state']}</p>
+        <a class="clink" href="#{ids[2]}">{E['to_proc']} <span aria-hidden="true">↓</span></a>
         <span class="where"><i></i>{E['where']}</span>
       </div></article>
       <article class="k3"><span class="kst">{E['st'][2]}</span>
