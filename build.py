@@ -40,7 +40,7 @@ BRANDS = [
 COUNTRIES = [
   {"code":"ar","geo":"Argentina","addr":"Balboa 220, Buenos Aires, Argentina","maps_q":"Balboa 220, Buenos Aires, Argentina",
    "partners":["motorola","samsung","huawei","honor","xiaomi","claro","personal","assurant"],
-   "photos":["lab/lab-1-puestos.jpg","lab/lab-3-motorola-esd.jpg","lab/lab-4-repuestos.jpg"]},
+   "photos":["lab/lab-1-puestos.jpg","lab/lab-2-linea.jpg","lab/lab-7-pasillo.jpg"]},
   {"code":"cl","geo":"Chile","addr":"","maps_q":"",            # PENDIENTE: dirección del laboratorio en Chile
    "partners":[],                                               # PENDIENTE: operadoras y marcas en Chile
    "photos":[]},                                                # PENDIENTE: fotos (pedir a Dani)
@@ -54,7 +54,11 @@ MARQUEE = {
   "zh": ["仅限手机","诊断","维修","物流","认证技术人员","原厂零件","阿根廷","智利"],
 }
 # Fotos reales del laboratorio (galería "Laboratorios exclusivos")
-LAB_PHOTOS = ["lab/lab-1-puestos.jpg","lab/lab-3-motorola-esd.jpg","lab/lab-2-linea.jpg","lab/lab-4-repuestos.jpg","lab/lab-5-recepcion.jpg","lab/lab-6-laboratorio.jpg"]
+# Sin fotos con carteles o señalética.
+LAB_PHOTOS = ["lab/lab-1-puestos.jpg","lab/lab-2-linea.jpg","lab/lab-7-pasillo.jpg"]
+# Fotos del kit de marca (genéricas, sin carteles) para banners y cápsulas
+# (sin reparacion.jpg ni recepcion.jpg: muestran un iPhone y no corresponde junto a otras marcas)
+KIT_PHOTOS = ["equipo.jpg","precision.jpg","diagnostico.jpg","laboratorio.jpg"]
 LANGS = [("es","ES",""),("en","EN","en/"),("zh","中文","zh/")]
 
 LOGO = """<svg class="logo" viewBox="0 0 341.05 55.16" role="img" aria-label="MDI Latam"><g fill="var(--logo-mdi)"><path d="M138.78,16.04h-12.4c-.15,0-.27.11-.27.26v37.54c0,.14.13.26.27.26h12.4c.15,0,.27-.11.27-.26V16.29c0-.14-.13-.26-.27-.26Z"/><path d="M126.37,12.15h0c7,0,12.68-5.32,12.68-11.89h0c0-.14-.13-.26-.27-.26h-12.4c-.15,0-.27.11-.27.26v11.63c0,.14.13.26.27.26Z"/><path d="M70.3,53.56V.57c0-.27.22-.49.49-.49h19.73c18.070,0,28.74,11.14,28.74,26.59s-10.67,27.38-28.42,27.38h-20.05c-.27,0-.49-.22-.49-.49h0ZM90.52,43.62c10.43,0,15.76-7.48,15.76-16.96s-5.49-16.56-16.08-16.56h-6.910c-.27,0-.49.22-.49.49v32.53c0,.27.22.49.49.49h7.23,0Z"/><path d="M49.83,53.56V16.17c0-.56-.78-.68-.95-.15l-12.15,37.69c-.07.2-.25.34-.47.34h-10.19c-.21,0-.4-.14-.47-.34L13.69,16.08c-.17-.53-.96-.41-.96.15v37.34c0,.27-.22.49-.49.49H.49c-.27,0-.49-.22-.49-.49V.57C0,.3.22.08.49.08h18.17c.22,0,.4.14.47.34l11.76,37.950c.14.46.79.46.94,0L43.59.42c.06-.21.25-.34.47-.34h18.09c.27,0,.49.22.49.49v52.99c0,.27-.22.49-.49.49h-11.84c-.27,0-.49-.22-.49-.49h0Z"/></g><g fill="var(--logo-latam)"><path d="M153.07,53.37c1.76.79,4.11,1.19,6.99,1.19h3.6v-7.59h-3.08c-1.1,0-1.97-.32-2.58-.94-.61-.62-.92-1.5-.92-2.61V0h-8.92v43.27c0,2.72.4,4.93,1.2,6.57.78,1.6,1.99,2.76,3.71,3.53h0Z"/><path d="M167.67,42.58c0,2.64.58,4.92,1.72,6.77,1.14,1.850,2.76,3.3,4.82,4.29,2.08,1.01,4.56,1.52,7.38,1.52s5.01-.5,6.87-1.48c1.83-.97,3.15-2.48,4.34-4.24,2.21-3.28,2.99-8.050,2.61-7.53v12.18h6.82v-24.84c0-3.71-.68-6.74-2.03-9.03-1.33-2.26-3.32-3.93-5.92-4.98-2.67-1.08-6.08-1.62-10.15-1.62-1.33,0-2.78.01-4.33.04-1.53.02-3.01.09-4.41.19-1.14.08-2.2.16-3.17.24v7.52c1.21-.08,2.54-.15,3.98-.21,1.75-.08,3.53-.14,5.28-.19,1.82-.05,3.29-.08,4.51-.08,2.54,0,4.48.68,5.76,2.02,1.28,1.33,1.92,3.28,1.92,5.8v1.12h-8.96c-3.48,0-6.57.47-9.17,1.4-2.54.91-4.51,2.29-5.86,4.09-1.34,1.79-2.02,4.15-2.02,7.02h0ZM178.58,36.94c1.41-1.29,3.42-1.95,5.99-1.95h9.11v4.54c-.1,2.38-.6,4.28-1.45,5.68-.87,1.42-2,2.44-3.36,3.03-1.31.57-2.75.86-4.29.86-2.57,0-4.59-.65-5.99-1.95-1.42-1.31-2.14-3.03-2.14-5.11s.72-3.8,2.14-5.11h0Z"/><path d="M239.99,42.58c0,2.64.58,4.92,1.72,6.77,1.14,1.85,2.76,3.3,4.82,4.29,2.08,1.01,4.56,1.52,7.38,1.52s5.01-.5,6.87-1.48c1.83-.97,3.15-2.48,4.34-4.24,2.21-3.28,2.99-8.05,2.61-7.53v12.18h6.82v-24.84c0-3.71-.68-6.74-2.03-9.03-1.33-2.26-3.32-3.93-5.92-4.98-2.67-1.08-6.08-1.62-10.15-1.62-1.33,0-2.78.01-4.33.04-1.53.02-3.01.09-4.41.19-1.14.08-2.2.16-3.17.24v7.52c1.21-.08,2.54-.15,3.98-.21,1.75-.08,3.53-.14,5.28-.19,1.82-.05,3.29-.08,4.51-.08,2.54,0,4.48.68,5.76,2.02,1.28,1.33,1.92,3.28,1.92,5.8v1.12h-8.96c-3.48,0-6.57.47-9.17,1.4-2.54.91-4.51,2.29-5.86,4.090-1.34,1.79-2.02,4.15-2.02,7.02h0ZM250.91,36.94c1.41-1.29,3.42-1.95,5.99-1.95h9.11v4.54c-.1,2.38-.6,4.28-1.45,5.68-.87,1.42-2,2.44-3.36,3.03-1.31.57-2.75.86-4.29.86-2.57,0-4.59-.65-5.99-1.95-1.42-1.31-2.14-3.03-2.14-5.11s.72-3.8,2.14-5.11h0Z"/><path d="M215.15,51.8c2.24,2.23,5.36,3.36,9.27,3.36s7.01-1.14,8.98-3.4c1.86-2.14,2.86-5.03,2.99-8.6h-6.24c-.11,1.51-.57,2.7-1.37,3.54-.94.98-2.17,1.48-3.67,1.48s-2.67-.5-3.63-1.48c-.96-.98-1.44-2.42-1.44-4.28v-21.9h14.88v-6.29h-14.880V2.28h-8.24v11.95h-6.35v6.29h6.35v21.59c0,4.19,1.13,7.45,3.37,9.68h0Z"/><path d="M323.92,20.99c2.55,0,4.59.87,6.06,2.58,1.43,1.68,2.16,3.96,2.16,6.76v23.78h8.92v-22.86c0-4.05-.53-7.49-1.56-10.2-1.02-2.67-2.52-4.7-4.48-6.05-1.96-1.35-4.46-2.04-7.43-2.04h-.45c-2.92,0-5.38.69-7.32,2.04-1.93,1.35-3.43,3.39-4.44,6.05-.06.15-.1.3-.15.46-.03.12-.07.25-.11.37l-.72,2.18-.69-2.19c-.04-.12-.07-.24-.1-.37-.05-.16-.09-.31-.14-.46-.96-2.66-2.43-4.69-4.36-6.04-1.93-1.35-4.42-2.04-7.39-2.04h-.45c-2.92,0-5.38.69-7.32,2.04-1.93,1.35-3.31,3.43-4.4,6.05-1.71,4.11-2.25,7.69-2.25,7.69v-14.48h-6.75v39.86h8.92v-23.47c0-2.57,1.23-5.77,2.36-7,1.6-1.74,3.71-2.64,6.3-2.64s4.59.87,6.06,2.58c1.43,1.68,2.16,3.95,2.16,6.76v23.78h8.92v-23.47c0-2.92.79-5.28,2.36-7,1.58-1.75,3.7-2.64,6.3-2.64h0Z"/></g></svg>"""
@@ -120,7 +124,7 @@ T = {
   "evidence": ["Protocolo de marca + control de calidad","Historial por equipo, auditable","Técnicos certificados por marca","Equipos que siguen funcionando"],
   "auth": "Estamos detrás de estas marcas",
   "lab_kicker": "Laboratorios exclusivos", "lab_h2": "Nuestros laboratorios, sin filtros", "lab_note": "Fotos reales de nuestro laboratorio de Balboa 220, Buenos Aires.",
-  "lab_caps": ["Puestos de trabajo","Centro de reparación Motorola · Área ESD","Línea de reparación","Depósito de repuestos","Recepción de equipos","Laboratorio vidriado"],
+  "lab_caps": ["Puestos de trabajo","Línea de reparación","Área de laboratorio"],
   "band_cap": "Laboratorio · Buenos Aires · Chile",
   "about_kicker": "Quiénes somos", "about_h2": "Lo que hacemos y hacia dónde vamos",
   "mision_t": "Misión",
@@ -193,7 +197,7 @@ T = {
   "evidence": ["Brand protocol + quality control","Per-device record, auditable","Brand-certified technicians","Devices that keep working"],
   "auth": "We're behind these brands",
   "lab_kicker": "Dedicated labs", "lab_h2": "Our labs, unfiltered", "lab_note": "Real photos of our lab at Balboa 220, Buenos Aires.",
-  "lab_caps": ["Workstations","Motorola repair center · ESD area","Repair line","Parts storage","Device intake","Glass-walled lab"],
+  "lab_caps": ["Workstations","Repair line","Lab floor"],
   "band_cap": "Lab · Buenos Aires · Chile",
   "about_kicker": "Who we are", "about_h2": "What we do and where we're headed",
   "mision_t": "Mission",
@@ -271,7 +275,7 @@ T["zh"] = {
   "evidence": ["品牌规程 + 质量检验","每台设备记录，可审计","品牌认证技术人员","持续运行的设备"],
   "auth": "我们是这些品牌背后的力量",
   "lab_kicker": "专属实验室", "lab_h2": "真实的实验室现场", "lab_note": "布宜诺斯艾利斯 Balboa 220 实验室实拍照片。",
-  "lab_caps": ["工作台","摩托罗拉维修中心 · 防静电区","维修线","备件仓库","设备接收","玻璃隔间实验室"],
+  "lab_caps": ["工作台","维修线","实验室区域"],
   "band_cap": "实验室 · 布宜诺斯艾利斯 · 智利",
   "about_kicker": "关于我们", "about_h2": "我们做什么，我们的方向",
   "mision_t": "使命",
@@ -853,6 +857,8 @@ html[lang="zh-Hans"] .bn b{font-family:"Noto Sans SC",sans-serif}
 .gallery.g6{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:280px 280px}
 .gallery.g6 .g:first-child{grid-row:auto}.gallery.g6 .g:nth-child(4){grid-column:auto}
 @media (max-width:760px){.gallery.g6{grid-template-columns:1fr 1fr;grid-template-rows:auto}.gallery.g6 .g,.gallery.g6 .g:first-child,.gallery.g6 .g:nth-child(4){grid-column:auto;aspect-ratio:3/4}}
+.gallery.g3{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:280px 280px}
+@media (max-width:760px){.gallery.g3{grid-template-columns:1fr 1fr;grid-template-rows:auto}.gallery.g3 .g:first-child{grid-column:span 2}}
 .isnot a{color:var(--lavanda-claro);text-decoration:none;border-bottom:1px solid var(--lavanda)}
 .isnot a:hover{color:var(--niebla)}
 /* Argentina y Chile */
@@ -1002,8 +1008,8 @@ html[lang="zh-Hans"] .marq span{font-family:"Noto Sans SC",sans-serif}
 .stats dd{margin-top:8px;color:var(--gris);font-size:14.5px}
 @media (max-width:760px){.stats{grid-template-columns:1fr 1fr}.stats .st:nth-child(2){border-right:0}.stats .st:nth-child(3){padding-left:0}.stats .st{padding-bottom:16px}}
 /* Galería: cortina al aparecer y foto ampliada */
-.js .gallery.g6 .g{clip-path:inset(0 0 100% 0);transition:clip-path 1s cubic-bezier(.7,0,.2,1);transition-delay:calc(var(--d)*.09s)}
-.js .gallery.g6.in .g{clip-path:inset(0 0 0 0)}
+.js .gallery .g{clip-path:inset(0 0 100% 0);transition:clip-path 1s cubic-bezier(.7,0,.2,1);transition-delay:calc(var(--d)*.09s)}
+.js .gallery.in .g{clip-path:inset(0 0 0 0)}
 .gallery .zoom{display:block;width:100%;height:100%;cursor:zoom-in}
 .lbox{position:fixed;inset:0;z-index:90;background:color-mix(in srgb,var(--tinta) 92%,transparent);backdrop-filter:blur(6px);display:grid;grid-template-columns:64px 1fr 64px;align-items:center;padding:24px;animation:fade .3s ease}
 .lbox[hidden]{display:none}
@@ -1039,7 +1045,7 @@ html[lang="zh-Hans"] .marq span{font-family:"Noto Sans SC",sans-serif}
 .js .ficha.in .stamp{opacity:1;transform:rotate(-8deg) scale(1)}
 @media (prefers-reduced-motion:reduce){
   .js h2.split .sw,.js .proof .brands li,.bn .bl,.bn b,.bn small,.js .ficha .stamp{opacity:1!important;transform:none!important;filter:none!important}
-  .js .gallery.g6 .g{clip-path:none}
+  .js .gallery .g{clip-path:none}
   .sprog{display:none}
 }
 """
@@ -1131,7 +1137,7 @@ JS = r"""
     document.querySelectorAll('main .kicker').forEach(function(k){if(k.closest('.hero'))return;k.classList.add('kin');sio.observe(k)});
     var br=document.querySelector('.proof .brands');if(br){br.querySelectorAll('li').forEach(function(l,i){l.style.setProperty('--k',i)});sio.observe(br)}
     var fi=document.querySelector('.ficha');if(fi)sio.observe(fi);
-    var ga=document.querySelector('.gallery.g6');if(ga)sio.observe(ga);
+    var ga=document.querySelector('.gallery');if(ga)sio.observe(ga);
     var pl=document.querySelector('.pills');if(pl)sio.observe(pl);
   }
   // Contadores
@@ -1207,7 +1213,7 @@ def page(k):
     # Banners: uno por marca
     def ban_line(grp, name):
         return {"fab": f'{x["ban_fab"]} {name}' if k!="zh" else f'{name} {x["ban_fab"]}', "op": f'{x["ban_op"]} {name}', "seg": f'{x["ban_seg"]} {name}'}[grp]
-    ban_imgs = LAB_PHOTOS
+    ban_imgs = [KIT_PHOTOS[0], LAB_PHOTOS[0], KIT_PHOTOS[1], KIT_PHOTOS[2], LAB_PHOTOS[1], KIT_PHOTOS[3], LAB_PHOTOS[2], KIT_PHOTOS[0]]
     banners = "".join(f'<figure class="bn{" on" if i==0 else ""}" style="--bc:{col}" data-i="{i}"><img src="{r}assets/{ban_imgs[i % len(ban_imgs)]}" alt="" loading="lazy"><span class="bribs" aria-hidden="true">{"<i></i>"*9}</span><figcaption><span class="bl">{logo_of(slug,"lg")}</span><b>{ban_line(grp,name)}</b><small>{x["ban_sub"]}</small></figcaption></figure>' for i,(slug,name,url,grp,col) in enumerate(BRANDS))
     stats = "".join(f'<div class="st rv" style="--d:{i}"><dt><b class="cnt" data-to="{n}">{n}</b>{suf}</dt><dd>{lab}</dd></div>' for i,(n,suf,lab) in enumerate(t["stats"]))
     AC = ' aria-current="true"'
@@ -1215,7 +1221,7 @@ def page(k):
     # Galería de laboratorios (fotos reales)
     gallery = "".join(f'<figure class="g" style="--d:{i}"><a href="{r}assets/{ph}" class="zoom" data-cap="{cap}"><img src="{r}assets/{ph}" alt="{cap}" loading="lazy"></a><figcaption>{cap}</figcaption></figure>' for i,(ph,cap) in enumerate(zip(LAB_PHOTOS, t["lab_caps"])))
     marq = "".join(f'<span>{w}</span><i>✱</i>' for w in MARQUEE[k])
-    pills = "".join(f'<span class="pill p{i}"><img src="{r}assets/{ph}" alt="" loading="lazy"></span>' for i,ph in enumerate(LAB_PHOTOS[:3]))
+    pills = "".join(f'<span class="pill p{i}"><img src="{r}assets/{ph}" alt="" loading="lazy"></span>' for i,ph in enumerate(KIT_PHOTOS[:3]))
     # Países
     def country_panel(c, first):
         nm = x["countries"][c["code"]]
@@ -1336,7 +1342,7 @@ def page(k):
     <p class="note">{t['lab_note']}</p></div>
     <div class="pills rv" aria-hidden="true">{pills}<img class="pill-i" src="{r}assets/ilus/celular.svg" alt=""></div>
   </div>
-  <div class="gallery g6 rv">{gallery}</div>
+  <div class="gallery{" g6" if len(LAB_PHOTOS)==6 else (" g3" if len(LAB_PHOTOS)==3 else "")} rv">{gallery}</div>
 </div></section>
 
 """
