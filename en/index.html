@@ -247,7 +247,7 @@ main,header,footer{position:relative;z-index:1}
 .sheet+h2{margin-top:28px}
 @media (max-width:760px){.sheet .rv2{display:none}}
 /* Mira de instrumento */
-.hero{cursor:crosshair}
+
 .xh{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .25s}
 .xh.on{opacity:1}
 .xh .xv{position:absolute;top:0;bottom:0;left:var(--x);width:1px;background:color-mix(in srgb,var(--lavanda) 45%,transparent)}
@@ -653,6 +653,27 @@ html[lang="zh-Hans"] .bn b{font-family:"Noto Sans SC",sans-serif}
 .chain .caps .xpc span{display:block;padding:0 0 12px 52px;font-size:13.5px;line-height:1.45;color:var(--lavanda-claro)}
 .chain .cn.dest{display:block}
 .chain .cn .xpb>b{flex:1;min-width:0}
+
+/* Despiece: etiquetas solo al pasar el mouse (o al tocar en celular) */
+.co b{opacity:0;transform:translateX(10px);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*.06s)}
+.co::after{transform:scaleX(0)!important;transition:transform .5s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*.06s);animation:none!important}
+.explode:hover .co b,.explode.show .co b,.explode:focus-within .co b{opacity:1;transform:none}
+.explode:hover .co::after,.explode.show .co::after{transform:scaleX(1)!important}
+.co span.pt{animation:ptp 2.2s ease-out infinite;animation-delay:calc(var(--i)*.3s)}
+@keyframes ptp{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--lavanda) 60%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+.explode{cursor:pointer}
+.explode figcaption{transition:opacity .4s}
+.explode:not(:hover):not(.show) figcaption{opacity:.0!important}
+.explode .ehint{position:absolute;right:0;bottom:-6px;font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gris);display:flex;align-items:center;gap:8px;transition:opacity .3s}
+.explode .ehint::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lavanda);animation:ping2 2s ease-out infinite}
+.explode:hover .ehint,.explode.show .ehint{opacity:0}
+/* Objetos 3D a la derecha, lejos del título */
+.hero .explode .fl1{width:24%;left:auto;right:-12%;top:-8%;z-index:-1}
+.hero .explode .fl2{width:20%;left:auto;right:-12%;top:38%}
+.hero .explode .fl3{width:18%;left:auto;right:-8%;bottom:4%}
+@media (min-width:981px) and (max-width:1280px){.hero .explode .fl1{right:-4%;top:-10%;width:20%}.hero .explode .fl2{right:-4%}.hero .explode .fl3{right:-2%;bottom:4%}}
+@media (max-width:980px){.hero .explode .fl1{right:-2%;top:-4%;width:22%}.hero .explode .fl2{right:-2%;top:44%}.hero .explode .fl3{right:2%;bottom:4%}}
+.ehint .ht{display:none}@media (hover:none){.ehint .ht{display:inline}.ehint .hm{display:none}}
 /* ===== Motion: vidrio acanalado + luz viva + textura ===== */
 .flute{position:absolute;left:0;right:0;bottom:0;height:62%;z-index:0;overflow:hidden;pointer-events:none;mask-image:linear-gradient(180deg,transparent,#000 38%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 38%)}
 .flute .blob{position:absolute;border-radius:50%;filter:blur(40px);mix-blend-mode:screen;will-change:transform}
@@ -833,10 +854,9 @@ html[lang="zh-Hans"] .marq span{font-family:"Noto Sans SC",sans-serif}
     <img class="fl fl1" src="../assets/ilus/orbe.svg" alt="" aria-hidden="true"><img class="fl fl2" src="../assets/ilus/chip.svg" alt="" aria-hidden="true"><img class="fl fl3" src="../assets/ilus/escudo.svg" alt="" aria-hidden="true">
     <div class="layers" role="img" aria-label="Exploded view of a phone: back cover, battery, board, camera, frame and display"><span class="ly" style="top:2.826%;height:19.891%;--i:0;--z:-10.0;--dy:159.1%"><img src="../assets/despiece/p1.webp" alt="" width="670" height="183"></span><span class="ly" style="top:17.935%;height:17.717%;--i:1;--z:-6.0;--dy:111.3%"><img src="../assets/despiece/p2.webp" alt="" width="670" height="163"></span><span class="ly" style="top:29.348%;height:18.370%;--i:2;--z:-2.0;--dy:53.1%"><img src="../assets/despiece/p3.webp" alt="" width="670" height="169"></span><span class="ly" style="top:41.739%;height:18.370%;--i:3;--z:2.0;--dy:-4.3%"><img src="../assets/despiece/p4.webp" alt="" width="670" height="169"></span><span class="ly" style="top:53.804%;height:29.457%;--i:4;--z:6.0;--dy:-53.5%"><img src="../assets/despiece/p5.webp" alt="" width="670" height="271"></span><span class="ly" style="top:75.326%;height:24.565%;--i:5;--z:10.0;--dy:-130.1%"><img src="../assets/despiece/p6.webp" alt="" width="670" height="226"></span></div>
     <span class="co" style="top:11%;width:36%;--i:0"><b>Back cover</b><span class="pt" aria-hidden="true"></span></span><span class="co" style="top:25%;width:38%;--i:1"><b>Battery</b><span class="pt" aria-hidden="true"></span></span><span class="co" style="top:47%;width:42%;--i:2"><b>Main board</b><span class="pt" aria-hidden="true"></span></span><span class="co" style="top:84%;width:36%;--i:3"><b>Display</b><span class="pt" aria-hidden="true"></span></span>
-    <figcaption>Every part is logged in the service order.</figcaption>
+    <figcaption>Every part is logged in the service order.</figcaption><span class="ehint" aria-hidden="true"><span class="hm">Hover to see the parts</span><span class="ht">Tap to see the parts</span></span>
   </figure>
 </div>
-<div class="xh" aria-hidden="true"><i class="xv"></i><i class="xz"></i><b class="xr">X 0000 · Y 0000</b></div>
 </section>
 
 <section class="proof"><div class="wrap">
@@ -1020,6 +1040,7 @@ html[lang="zh-Hans"] .marq span{font-family:"Noto Sans SC",sans-serif}
       else{li[3].className='now';li[3].querySelector('.state').textContent=st[3];bar.style.setProperty('--p','70%')}
     })();
   }
+  var exf=document.querySelector('.explode');if(exf){exf.addEventListener('click',function(){exf.classList.toggle('show')})}
   // Tocá y se abre
   document.querySelectorAll('.xp>.xpb').forEach(function(b){b.addEventListener('click',function(){var x=b.parentNode,o=!x.classList.contains('open');
     if(x.parentNode.classList.contains('caps')||x.parentNode.classList.contains('mlist')){[].forEach.call(x.parentNode.children,function(y){if(y!==x){y.classList.remove('open');var bb=y.querySelector(':scope>.xpb');if(bb)bb.setAttribute('aria-expanded','false')}})}

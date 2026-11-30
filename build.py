@@ -141,7 +141,7 @@ T = {
   "cta1": "Contáctenos", "cta2": "Ver el proceso",
   "hero_alt": "Despiece de un teléfono: carcasa, batería, placa, cámara, chasis y pantalla",
   "callouts": [("Carcasa","P-01"),("Batería","P-02"),("Placa principal","P-04"),("Pantalla","P-07")],
-  "hero_note": "Cada pieza queda registrada en la orden de servicio.",
+  "hero_note": "Cada pieza queda registrada en la orden de servicio.", "hero_hint": "Pasá el mouse para ver las piezas", "hero_hint_t": "Tocá para ver las piezas",
   "proof": "Partner oficial de los fabricantes de celulares, con técnicos certificados, procesos auditados y repuestos originales.",
   "brands_label": "Estamos detrás de estas marcas",
   "stats": [(2,"","Países: Argentina y Chile"),(8,"","Marcas y socios"),(3,"","Laboratorios dedicados en Balboa 220"),(5,"","Pasos con trazabilidad")],
@@ -214,7 +214,7 @@ T = {
   "cta1": "Contact us", "cta2": "See the process",
   "hero_alt": "Exploded view of a phone: back cover, battery, board, camera, frame and display",
   "callouts": [("Back cover","P-01"),("Battery","P-02"),("Main board","P-04"),("Display","P-07")],
-  "hero_note": "Every part is logged in the service order.",
+  "hero_note": "Every part is logged in the service order.", "hero_hint": "Hover to see the parts", "hero_hint_t": "Tap to see the parts",
   "proof": "Official partner of mobile phone manufacturers, with certified technicians, audited processes and original parts.",
   "brands_label": "We're behind these brands",
   "stats": [(2,"","Countries: Argentina and Chile"),(8,"","Brands and partners"),(3,"","Dedicated labs at Balboa 220"),(5,"","Traceable steps")],
@@ -292,7 +292,7 @@ T["zh"] = {
   "cta1": "联系我们", "cta2": "了解流程",
   "hero_alt": "手机拆解图：后盖、电池、主板、摄像头、中框与屏幕",
   "callouts": [("后盖","P-01"),("电池","P-02"),("主板","P-04"),("屏幕","P-07")],
-  "hero_note": "每个零件都会记录在服务工单中。",
+  "hero_note": "每个零件都会记录在服务工单中。", "hero_hint": "悬停查看零件", "hero_hint_t": "点击查看零件",
   "proof": "手机制造商的官方合作伙伴，拥有认证技术人员、经审核的流程和原厂零件。",
   "brands_label": "我们是这些品牌背后的力量",
   "stats": [(2,"","个国家：阿根廷与智利"),(8,"","个品牌与合作伙伴"),(3,"","个 Balboa 220 专属实验室"),(5,"","个可追溯步骤")],
@@ -634,7 +634,7 @@ main,header,footer{position:relative;z-index:1}
 .sheet+h2{margin-top:28px}
 @media (max-width:760px){.sheet .rv2{display:none}}
 /* Mira de instrumento */
-.hero{cursor:crosshair}
+
 .xh{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .25s}
 .xh.on{opacity:1}
 .xh .xv{position:absolute;top:0;bottom:0;left:var(--x);width:1px;background:color-mix(in srgb,var(--lavanda) 45%,transparent)}
@@ -1040,6 +1040,27 @@ html[lang="zh-Hans"] .bn b{font-family:"Noto Sans SC",sans-serif}
 .chain .caps .xpc span{display:block;padding:0 0 12px 52px;font-size:13.5px;line-height:1.45;color:var(--lavanda-claro)}
 .chain .cn.dest{display:block}
 .chain .cn .xpb>b{flex:1;min-width:0}
+
+/* Despiece: etiquetas solo al pasar el mouse (o al tocar en celular) */
+.co b{opacity:0;transform:translateX(10px);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*.06s)}
+.co::after{transform:scaleX(0)!important;transition:transform .5s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*.06s);animation:none!important}
+.explode:hover .co b,.explode.show .co b,.explode:focus-within .co b{opacity:1;transform:none}
+.explode:hover .co::after,.explode.show .co::after{transform:scaleX(1)!important}
+.co span.pt{animation:ptp 2.2s ease-out infinite;animation-delay:calc(var(--i)*.3s)}
+@keyframes ptp{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--lavanda) 60%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+.explode{cursor:pointer}
+.explode figcaption{transition:opacity .4s}
+.explode:not(:hover):not(.show) figcaption{opacity:.0!important}
+.explode .ehint{position:absolute;right:0;bottom:-6px;font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gris);display:flex;align-items:center;gap:8px;transition:opacity .3s}
+.explode .ehint::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lavanda);animation:ping2 2s ease-out infinite}
+.explode:hover .ehint,.explode.show .ehint{opacity:0}
+/* Objetos 3D a la derecha, lejos del título */
+.hero .explode .fl1{width:24%;left:auto;right:-12%;top:-8%;z-index:-1}
+.hero .explode .fl2{width:20%;left:auto;right:-12%;top:38%}
+.hero .explode .fl3{width:18%;left:auto;right:-8%;bottom:4%}
+@media (min-width:981px) and (max-width:1280px){.hero .explode .fl1{right:-4%;top:-10%;width:20%}.hero .explode .fl2{right:-4%}.hero .explode .fl3{right:-2%;bottom:4%}}
+@media (max-width:980px){.hero .explode .fl1{right:-2%;top:-4%;width:22%}.hero .explode .fl2{right:-2%;top:44%}.hero .explode .fl3{right:2%;bottom:4%}}
+.ehint .ht{display:none}@media (hover:none){.ehint .ht{display:inline}.ehint .hm{display:none}}
 /* ===== Motion: vidrio acanalado + luz viva + textura ===== */
 .flute{position:absolute;left:0;right:0;bottom:0;height:62%;z-index:0;overflow:hidden;pointer-events:none;mask-image:linear-gradient(180deg,transparent,#000 38%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 38%)}
 .flute .blob{position:absolute;border-radius:50%;filter:blur(40px);mix-blend-mode:screen;will-change:transform}
@@ -1248,6 +1269,7 @@ JS = r"""
       else{li[3].className='now';li[3].querySelector('.state').textContent=st[3];bar.style.setProperty('--p','70%')}
     })();
   }
+  var exf=document.querySelector('.explode');if(exf){exf.addEventListener('click',function(){exf.classList.toggle('show')})}
   // Tocá y se abre
   document.querySelectorAll('.xp>.xpb').forEach(function(b){b.addEventListener('click',function(){var x=b.parentNode,o=!x.classList.contains('open');
     if(x.parentNode.classList.contains('caps')||x.parentNode.classList.contains('mlist')){[].forEach.call(x.parentNode.children,function(y){if(y!==x){y.classList.remove('open');var bb=y.querySelector(':scope>.xpb');if(bb)bb.setAttribute('aria-expanded','false')}})}
@@ -1470,10 +1492,9 @@ def page(k):
     <img class="fl fl1" src="{r}assets/ilus/orbe.svg" alt="" aria-hidden="true"><img class="fl fl2" src="{r}assets/ilus/chip.svg" alt="" aria-hidden="true"><img class="fl fl3" src="{r}assets/ilus/escudo.svg" alt="" aria-hidden="true">
     <div class="layers" role="img" aria-label="{t['hero_alt']}">{layers}</div>
     {callouts}
-    <figcaption>{t['hero_note']}</figcaption>
+    <figcaption>{t['hero_note']}</figcaption><span class="ehint" aria-hidden="true"><span class="hm">{t['hero_hint']}</span><span class="ht">{t['hero_hint_t']}</span></span>
   </figure>
 </div>
-<div class="xh" aria-hidden="true"><i class="xv"></i><i class="xz"></i><b class="xr">X 0000 · Y 0000</b></div>
 </section>
 
 """
