@@ -53,6 +53,43 @@ MARQUEE = {
   "en": ["Mobile phones only","Diagnostics","Repair","Logistics","Certified technicians","Original parts","Argentina","Chile"],
   "zh": ["仅限手机","诊断","维修","物流","认证技术人员","原厂零件","阿根廷","智利"],
 }
+
+# La cadena de confianza: quién nos confía los equipos, qué hacemos y a dónde vuelven
+ECO = {
+ "es": {"hint":"Tocá cada bloque para ver más","hint_flow":"Tocá cada paso para ver el detalle","lead":"Así llega un celular a nuestro laboratorio y así vuelve a manos de su dueño.",
+   "st":["Origen","Operación","Destino"],
+   "fab":("Fabricantes","Nos certifican como su centro de servicio posventa oficial."),
+   "op":("Operadoras y aseguradora","Nos derivan los equipos de sus clientes y de sus planes de protección."),
+   "w1":"Confían sus equipos","w2":"Devolvemos",
+   "core":"Centro de servicio posventa oficial",
+   "caps":[("lupa","Diagnóstico","Con el protocolo de cada marca, antes de intervenir."),("chip","Reparación","Hasta nivel de placa, con repuestos originales."),("escudo","Control de calidad","Cada equipo se verifica antes de cerrar la orden."),("caja","Logística y trazabilidad","Del ingreso a la entrega, con historial auditable.")],
+   "where":"Argentina · Chile",
+   "user":("Usuario final","Recibe su celular funcionando, con historial de reparación y garantía de la marca."),
+   "baza":("BAZA eco","Los equipos recuperados vuelven al mercado como reacondicionados certificados por MDI."),
+ },
+ "en": {"hint":"Tap each block to learn more","hint_flow":"Tap each step to see the details","lead":"How a phone reaches our lab, and how it gets back to its owner.",
+   "st":["Origin","Operation","Destination"],
+   "fab":("Manufacturers","Certify us as their official after-sales service center."),
+   "op":("Carriers and insurer","Send us their customers' and protection plans' devices."),
+   "w1":"Entrust their devices","w2":"We return",
+   "core":"Official after-sales service center",
+   "caps":[("lupa","Diagnostics","Following each brand's protocol, before any intervention."),("chip","Repair","Down to board level, with original parts."),("escudo","Quality control","Every device is verified before the order is closed."),("caja","Logistics and traceability","From intake to delivery, with an auditable record.")],
+   "where":"Argentina · Chile",
+   "user":("End user","Gets their phone back working, with a repair record and the brand's warranty."),
+   "baza":("BAZA eco","Recovered devices return to market as refurbished units certified by MDI."),
+ },
+ "zh": {"hint":"点击每个模块了解更多","hint_flow":"点击每个步骤查看详情","lead":"手机如何送达我们的实验室，又如何回到用户手中。",
+   "st":["来源","运营","去向"],
+   "fab":("制造商","认证我们为其官方售后服务中心。"),
+   "op":("运营商与保险公司","将客户及保障计划的设备交由我们处理。"),
+   "w1":"托付设备","w2":"交还",
+   "core":"官方售后服务中心",
+   "caps":[("lupa","诊断","按照各品牌规程，先诊断后维修。"),("chip","维修","可至主板级，使用原厂零件。"),("escudo","质量检验","每台设备在工单关闭前均经检验。"),("caja","物流与追溯","从接收到交付，记录可审计。")],
+   "where":"阿根廷 · 智利",
+   "user":("终端用户","取回正常运行的手机，附维修记录与品牌保修。"),
+   "baza":("BAZA eco","回收设备经 MDI 认证后，作为认证翻新机重新上市。"),
+ },
+}
 # Fotos reales del laboratorio (galería "Laboratorios exclusivos")
 # Sin fotos con carteles o señalética.
 LAB_PHOTOS = ["lab/lab-1-puestos.jpg","lab/lab-2-linea.jpg","lab/lab-7-pasillo.jpg"]
@@ -891,6 +928,118 @@ html[lang="zh-Hans"] .bn b{font-family:"Noto Sans SC",sans-serif}
 
 
 
+
+
+/* ===== Tocá y se abre ===== */
+.xpb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%}
+.xpb:focus-visible{outline:2px solid var(--lavanda);outline-offset:4px;border-radius:6px}
+.xi{flex:none;margin-left:auto;width:26px;height:26px;border-radius:50%;border:1px solid color-mix(in srgb,var(--lavanda) 55%,transparent);position:relative;transition:transform .45s cubic-bezier(.3,1.4,.5,1),background .3s,border-color .3s}
+.xi::before,.xi::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;background:var(--lavanda-claro);transform:translate(-50%,-50%)}
+.xi::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.xp.open .xi{transform:rotate(180deg);background:var(--lavanda);border-color:var(--lavanda)}
+.xp.open .xi::before,.xp.open .xi::after{background:var(--tinta)}
+.xp.open .xi::after{transform:translate(-50%,-50%) rotate(0deg)}
+.xpb:hover .xi{border-color:var(--lavanda)}
+.xpc{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)}
+.xpc>div{overflow:hidden;min-height:0;opacity:0;transform:translateY(-6px);transition:opacity .4s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.xp.open .xpc{grid-template-rows:1fr}
+.xp.open .xpc>div{opacity:1;transform:none;transition-delay:.08s}
+/* Cadena */
+.cn{padding:18px 18px 18px 20px}
+.cn .xpb>b{font:600 18px/1.2 var(--sans);letter-spacing:-.015em;color:var(--niebla)}
+.cn .xpc p{margin-top:10px}
+.cn.dest{display:block}
+.cn .cim{width:52px;height:52px;flex:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5));animation:flt 6s ease-in-out infinite alternate}
+.sn{font-size:11px;color:var(--lavanda);gap:10px}
+.sn::before{content:"";width:18px;height:1px;background:var(--lavanda)}
+.caps li{display:block;padding:0}
+.caps .xpb{padding:12px 0;gap:12px}
+.caps .xpb img{width:40px;height:40px;flex:none}
+.caps .xpb b{font:600 16px/1.25 var(--sans);color:var(--niebla)}
+.caps .xpc span{display:block;padding:0 0 12px 52px}
+.caps li:hover img{animation:bob 1.2s ease-in-out infinite}
+/* Método como lista desplegable */
+.mlist{margin-top:40px;border-top:1px solid var(--linea)}
+.mx{border-bottom:1px solid var(--linea);transition:background .3s}
+.mx:hover,.mx.open{background:linear-gradient(90deg,color-mix(in srgb,var(--lavanda) 9%,transparent),transparent 70%)}
+.mx .xpb{padding:20px 8px;gap:20px}
+.mx .i3{width:56px;height:56px;flex:none}
+.mx .mh{font:600 clamp(20px,2.2vw,28px)/1.15 var(--sans);letter-spacing:-.025em;color:var(--niebla)}
+.mx .xi{width:34px;height:34px}
+.mx .xpc>div{padding:0 8px 24px 84px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+.mx .xpc p{color:var(--lavanda-claro);font-size:16.5px;max-width:56ch}
+.mev{font:500 11.5px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--niebla);border-left:2px solid var(--lavanda);padding:4px 0 4px 14px}
+@media (max-width:760px){.mx .xpc>div{grid-template-columns:1fr;padding-left:8px}.mx .i3{width:44px;height:44px}}
+/* Proceso: el detalle se ve en el paso activo; tocá un paso para verlo */
+.flow .st{cursor:pointer}
+.flow .st p{max-height:0;opacity:0;overflow:hidden;transition:max-height .5s ease,opacity .4s ease}
+.flow .st.on p{max-height:140px;opacity:1}
+.flow .st:not(.on) .si.i3{opacity:.65;transform:scale(.94)}
+.flow .st .si.i3{transition:opacity .4s,transform .4s,border-color .4s,box-shadow .4s}
+.hint{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+.hint::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lavanda);animation:ping2 2s ease-out infinite}
+/* ===== La cadena de confianza (rediseño) ===== */
+.eco2 .elead{margin-top:14px;color:var(--lavanda-claro);font-size:clamp(17px,1.5vw,19px);max-width:52ch}
+.chain{display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1.25fr) 92px minmax(0,1fr);align-items:center;margin-top:52px}
+.stg{display:grid;gap:14px;align-content:center;position:relative}
+.sn{display:flex;align-items:baseline;gap:12px;font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gris);margin-bottom:4px}
+.sn em{font:600 44px/.8 var(--mono);font-style:normal;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px var(--lavanda)}
+.cn{background:var(--noche);border:1px solid var(--linea);border-radius:14px;padding:22px 22px 20px;position:relative;overflow:hidden;transition:border-color .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.cn:hover{border-color:var(--lavanda-prof);transform:translateY(-3px)}
+.cn>b,.cn div>b{display:block;font:600 19px/1.2 var(--sans);letter-spacing:-.015em;color:var(--niebla)}
+.cn p{margin-top:6px;color:var(--gris);font-size:14.5px;line-height:1.5}
+.cn .lg{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.cn .lg li{background:#fff;border-radius:6px;height:34px;padding:0 10px;display:flex;align-items:center}
+.cn .lg img{height:15px;width:auto}
+.cn .lg .wm{font-size:12.5px}.cn .lg .wm.sym{gap:5px}
+.cn .lg li{opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.stg.in .cn .lg li{opacity:1;transform:none}
+.stg.in .cn .lg li:nth-child(2){transition-delay:.06s}.stg.in .cn .lg li:nth-child(3){transition-delay:.12s}.stg.in .cn .lg li:nth-child(4){transition-delay:.18s}.stg.in .cn .lg li:nth-child(5){transition-delay:.24s}
+/* Núcleo MDI */
+.cn.core{padding:0;border-color:var(--lavanda);box-shadow:0 0 0 4px color-mix(in srgb,var(--lavanda) 12%,transparent),0 40px 80px -30px color-mix(in srgb,#4c48f7 55%,transparent);background:#16152a}
+.flute.fc{height:100%;mask-image:none;-webkit-mask-image:none;opacity:.9}
+.flute.fc .b1{width:120%;height:120%;left:-10%;top:30%}
+.flute.fc .b2{width:80%;height:80%;left:-20%;top:-30%}
+.cin{position:relative;z-index:1;padding:26px 26px 22px}
+.cin>.logo{height:30px;width:auto}
+.ctag{display:block;margin-top:10px;font:500 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lavanda-claro)}
+.caps{list-style:none;margin-top:20px;display:grid;gap:2px;border-top:1px solid color-mix(in srgb,var(--lavanda) 30%,transparent)}
+.caps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid color-mix(in srgb,var(--lavanda) 18%,transparent);opacity:0;transform:translateX(-10px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(.4s + var(--k)*.12s)}
+.stg.in .caps li{opacity:1;transform:none}
+.caps img{width:44px;height:44px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.caps li:hover img{animation:bob 1.2s ease-in-out infinite}
+.caps b{display:block;font:600 15.5px/1.25 var(--sans);color:var(--niebla)}
+.caps span{display:block;font-size:13.5px;line-height:1.45;color:var(--lavanda-claro);opacity:.85}
+.where{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--niebla)}
+.where i{width:8px;height:8px;border-radius:50%;background:#B9F3E4;box-shadow:0 0 0 0 #B9F3E4;animation:ping2 2s ease-out infinite}
+@keyframes ping2{to{box-shadow:0 0 0 10px transparent}}
+/* Destino */
+.cn.dest{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}
+.cn.dest img{width:64px;height:64px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5));animation:flt 6s ease-in-out infinite alternate}
+.cn.dest:nth-child(3) img{animation-delay:-3s}
+/* Conectores con pulsos */
+.wire{position:relative;height:2px;align-self:center}
+.wire .wt{position:absolute;inset:0;background:linear-gradient(90deg,var(--linea),var(--lavanda),var(--linea))}
+.wire .wd{position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:var(--lavanda-claro);box-shadow:0 0 12px var(--lavanda),0 0 2px #fff;animation:travel 2.4s linear infinite}
+.wire .wd.d2{animation-delay:-.8s}.wire .wd.d3{animation-delay:-1.6s}
+.wire::after{content:"";position:absolute;right:-2px;top:-5px;border:6px solid transparent;border-left:8px solid var(--lavanda);border-right:0}
+@keyframes travel{from{left:0;opacity:0}15%{opacity:1}85%{opacity:1}to{left:calc(100% - 8px);opacity:0}}
+.wl{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font:500 10px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--lavanda-claro);text-align:center;width:120px}
+@media (max-width:1080px){
+  .chain{grid-template-columns:1fr;gap:0;max-width:560px;margin-inline:auto}
+  .wire{width:2px;height:70px;justify-self:center;margin:6px 0}
+  .wire .wt{background:linear-gradient(180deg,var(--linea),var(--lavanda),var(--linea))}
+  .wire .wd{left:-3px;animation-name:travelv}
+  .wire::after{right:auto;left:-5px;top:auto;bottom:-4px;border:6px solid transparent;border-top:8px solid var(--lavanda);border-bottom:0}
+  .wl{left:18px;bottom:auto;top:50%;transform:translateY(-50%);text-align:left;width:200px}
+}
+@keyframes travelv{from{top:0;opacity:0}15%{opacity:1}85%{opacity:1}to{top:calc(100% - 8px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.cn .lg li,.caps li{opacity:1!important;transform:none!important}.wire .wd{display:none}}
+.chain .caps li.xp{display:block;padding:0;grid-template-columns:none}
+.chain .caps .xpb b{display:block;flex:1;min-width:0}
+.chain .caps .xpc span{display:block;padding:0 0 12px 52px;font-size:13.5px;line-height:1.45;color:var(--lavanda-claro)}
+.chain .cn.dest{display:block}
+.chain .cn .xpb>b{flex:1;min-width:0}
 /* ===== Motion: vidrio acanalado + luz viva + textura ===== */
 .flute{position:absolute;left:0;right:0;bottom:0;height:62%;z-index:0;overflow:hidden;pointer-events:none;mask-image:linear-gradient(180deg,transparent,#000 38%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 38%)}
 .flute .blob{position:absolute;border-radius:50%;filter:blur(40px);mix-blend-mode:screen;will-change:transform}
@@ -1099,6 +1248,10 @@ JS = r"""
       else{li[3].className='now';li[3].querySelector('.state').textContent=st[3];bar.style.setProperty('--p','70%')}
     })();
   }
+  // Tocá y se abre
+  document.querySelectorAll('.xp>.xpb').forEach(function(b){b.addEventListener('click',function(){var x=b.parentNode,o=!x.classList.contains('open');
+    if(x.parentNode.classList.contains('caps')||x.parentNode.classList.contains('mlist')){[].forEach.call(x.parentNode.children,function(y){if(y!==x){y.classList.remove('open');var bb=y.querySelector(':scope>.xpb');if(bb)bb.setAttribute('aria-expanded','false')}})}
+    x.classList.toggle('open',o);b.setAttribute('aria-expanded',o)})});
   // Diagrama del flujo: el equipo recorre las estaciones
   var fl=document.querySelector('.flow');
   if(fl){var sts=[].slice.call(fl.querySelectorAll('.st')),pk=fl.querySelector('.pkt'),cur=0,timer=null;
@@ -1108,7 +1261,8 @@ JS = r"""
       if(typeof syncTicket==='function')syncTicket(i===4?4:i)}
     function run(){place(cur);cur=(cur+1)%sts.length}
     var fio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!timer){run();timer=setInterval(run,reduce?3000:1700)}else if(!e.isIntersecting&&timer){clearInterval(timer);timer=null}})},{threshold:.3});fio.observe(fl);
-    addEventListener('resize',function(){place((cur+sts.length-1)%sts.length)});}
+    addEventListener('resize',function(){place((cur+sts.length-1)%sts.length)});
+    sts.forEach(function(st,j){st.addEventListener('click',function(){clearInterval(timer);timer=-1;cur=j;place(j);cur=(j+1)%sts.length})});}
   // Mapa: los puntos aparecen en barrido
   document.querySelectorAll('.map .dots circle').forEach(function(c,i){c.style.setProperty('--d',(+c.getAttribute('cy'))*1.2|0)});
   // Banners: una marca por vez
@@ -1127,7 +1281,7 @@ JS = r"""
     gs.forEach(function(g){g.addEventListener('click',function(){pick(g.dataset.c);if(matchMedia('(max-width:860px)').matches)cb.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})})});
     pick(tabs[0].dataset.c);}
   // La luz del vidrio sigue al mouse
-  document.querySelectorAll('.hero,.band').forEach(function(sec){var f=sec.querySelector('.flute');if(!f||reduce)return;sec.addEventListener('pointermove',function(e){var b=sec.getBoundingClientRect();f.style.setProperty('--fx',((e.clientX-b.left)/b.width).toFixed(3))})});
+  document.querySelectorAll('.hero,.band,.cn.core').forEach(function(sec){var f=sec.querySelector('.flute');if(!f||reduce)return;sec.addEventListener('pointermove',function(e){var b=sec.getBoundingClientRect();f.style.setProperty('--fx',((e.clientX-b.left)/b.width).toFixed(3))})});
   // ===== Más animaciones =====
   // Títulos palabra por palabra y kicker que se dibuja
   if('IntersectionObserver' in window && !reduce){
@@ -1220,6 +1374,7 @@ def page(k):
     ban_dots = "".join(f'<button type="button" aria-label="{b[1]}" data-i="{i}"{AC if i==0 else ""}></button>' for i,b in enumerate(BRANDS))
     # Galería de laboratorios (fotos reales)
     gallery = "".join(f'<figure class="g" style="--d:{i}"><a href="{r}assets/{ph}" class="zoom" data-cap="{cap}"><img src="{r}assets/{ph}" alt="{cap}" loading="lazy"></a><figcaption>{cap}</figcaption></figure>' for i,(ph,cap) in enumerate(zip(LAB_PHOTOS, t["lab_caps"])))
+    FLUTE_CORE = '<div class="flute fc" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><div class="ribs">' + '<span></span>'*8 + '</div></div>'
     marq = "".join(f'<span>{w}</span><i>✱</i>' for w in MARQUEE[k])
     pills = "".join(f'<span class="pill p{i}"><img src="{r}assets/{ph}" alt="" loading="lazy"></span>' for i,ph in enumerate(KIT_PHOTOS[:3]))
     # Países
@@ -1243,17 +1398,17 @@ def page(k):
     ctabs = "".join(f'<button type="button" role="tab" id="ct-{c["code"]}" aria-controls="cp-{c["code"]}" aria-selected="{"true" if i==0 else "false"}" data-c="{c["code"]}">{x["countries"][c["code"]]}</button>' for i,c in enumerate(COUNTRIES))
     cpanels = "".join(country_panel(c, i==0) for i,c in enumerate(COUNTRIES))
     addr_rows = "".join(f'<div><dt>{x["countries"][c["code"]]}</dt><dd>{c["addr"] or x["map_ops"]}</dd></div>' for c in COUNTRIES)
-    def sheet(n): return f'<div class="sheet"><span class="no">§0{n+1}</span><span class="lb">{t["sec"][n]}</span><span class="rv2">MDI LATAM · DOC-WEB · REV 11.2026</span></div>'
+    def sheet(n): return f'<span class="kicker">{t["sec"][n]}</span>'
     ficha = "".join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in t["ficha"])
     c = t["ds_cols"]
-    ds_rows = "".join(f'<div class="dr rv" role="row" style="--d:{n}"><span class="cd" role="cell">P-0{n+1}</span><span class="pr" role="cell"><i class="i3" aria-hidden="true"><img src="{r}assets/ilus/{METHOD_ILUS[ic]}.svg" alt="" loading="lazy"></i>{h}</span><span class="ap" role="cell">{p}</span><span class="ev" role="cell">{e}</span></div>' for n,((ic,h,p),e) in enumerate(zip(t["principles"],t["evidence"])))
-    datasheet = f'<div class="ds" role="table"><div class="dh" role="row"><span role="columnheader">{c[0]}</span><span role="columnheader">{c[1]}</span><span role="columnheader">{c[2]}</span><span role="columnheader">{c[3]}</span></div>{ds_rows}</div>'
+    ds_rows = "".join(f'<div class="mx xp rv{" open" if n==0 else ""}" style="--d:{n}"><button type="button" class="xpb" aria-expanded="{"true" if n==0 else "false"}"><i class="i3" aria-hidden="true"><img src="{r}assets/ilus/{METHOD_ILUS[ic]}.svg" alt="" loading="lazy"></i><span class="mh">{h}</span><i class="xi" aria-hidden="true"></i></button><div class="xpc"><div><p>{p}</p><span class="mev">{c[3]} · {e}</span></div></div></div>' for n,((ic,h,p),e) in enumerate(zip(t["principles"],t["evidence"])))
+    datasheet = f'<div class="mlist">{ds_rows}</div>'
     st_ok = t["ticket_state"]
     log_items = "".join(f'<span>OS-2026-00{4871+i*7} · {t["steps"][i%5][0]} · {st_ok[min(i%5,3)] if i%5<3 else st_ok[3]}</span>' for i in range(10))
     tlog = f'<div class="tlog" aria-hidden="true"><b>{t["log_label"]}</b><div class="tl"><div class="tt">{log_items}{log_items}</div></div></div>'
     robots = '<meta name="robots" content="noindex, nofollow">' if NOINDEX else ""
     nav = "".join(f'<a href="{h}">{l}</a>' for h,l in t["nav"])
-    callouts = "".join(f'<span class="co" style="top:{y}%;width:{x}%;--i:{i}"><b>{n}<i>{c}</i></b><span class="pt" aria-hidden="true"></span></span>' for i,((n,c),(x,y)) in enumerate(zip(t["callouts"], CALLOUT_POS)))
+    callouts = "".join(f'<span class="co" style="top:{y}%;width:{x}%;--i:{i}"><b>{n}</b><span class="pt" aria-hidden="true"></span></span>' for i,((n,c),(x,y)) in enumerate(zip(t["callouts"], CALLOUT_POS)))
     principles = "".join(f'<article class="card rv" style="--d:{n%2}"><div class="img"><img src="{r}assets/{PHOTOS[ic]}" alt="" loading="lazy"></div><div class="body"><div class="ic" aria-hidden="true">{ICONS[ic]}</div><h3>{h}</h3><p>{p}</p></div></article>' for n,(ic,h,p) in enumerate(t["principles"]))
     steps = "".join(f'<li class="rv" style="--d:{min(i,1)}"><div class="art" aria-hidden="true">{STEP_ART[i]}</div><div><span class="n">0{i+1}</span><h3>{h}</h3><p>{p}</p></div></li>' for i,(h,p) in enumerate(t["steps"]))
     tk = ""
@@ -1319,7 +1474,6 @@ def page(k):
   </figure>
 </div>
 <div class="xh" aria-hidden="true"><i class="xv"></i><i class="xz"></i><b class="xr">X 0000 · Y 0000</b></div>
-{tlog}
 </section>
 
 """
@@ -1362,7 +1516,7 @@ def page(k):
       <div class="panel rv"><span class="tag">{t['mision_t']}</span><p>{t['mision']}</p></div>
       <div class="panel rv"><span class="tag">{t['vision_t']}</span><p>{t['vision']}</p></div>
     </div>
-    <div class="panel ficha rv"><span class="tag">{t['ficha_t']}</span><dl>{ficha}</dl><span class="stamp">MDI-LATAM · AR · CL</span></div>
+    <div class="panel ficha rv"><span class="tag">{t['ficha_t']}</span><dl>{ficha}</dl></div>
   </div>
 </div></section>
 
@@ -1444,33 +1598,44 @@ def page(k):
 </body>
 </html>"""
     # --- Diagrama del flujo ---
-    stations = "".join(f'<li class="st" data-i="{i}"><span class="sc">0{i+1}</span><div class="si i3" aria-hidden="true"><img src="{r}assets/ilus/{FLOW_ILUS[i]}.svg" alt="" loading="lazy"></div><b>{h}</b><small>{x["flow_tags"][i]}</small><p>{p}</p></li>' for i,(h,p) in enumerate(t["steps"]))
+    stations = "".join(f'<li class="st" data-i="{i}"><div class="si i3" aria-hidden="true"><img src="{r}assets/ilus/{FLOW_ILUS[i]}.svg" alt="" loading="lazy"></div><b>{h}</b><small>{x["flow_tags"][i]}</small><p>{p}</p></li>' for i,(h,p) in enumerate(t["steps"]))
     flow = f'<div class="flow rv"><div class="track" aria-hidden="true"><i class="pkt"></i></div><ol>{stations}</ol></div>'
     ticket = f"""<aside class="ticket" aria-label="{t['ticket_label']}" data-states="{states}"><div class="ticket-head"><small>{t['ticket_label']}</small><b>OS-2026-004871</b></div><div class="bar-p"><i></i></div><ol>{tk}</ol></aside>"""
     SEC["PROCESS"] = f"""<section class="block proc2" id="{ids[2]}"><div class="wrap">
   {sheet(2)}
   <h2>{t['process_h2']}</h2>
-  <p class="sub2">{x['flow_h']}</p>
+  <p class="sub2">{x['flow_h']}</p><span class="hint">{ECO[k]['hint_flow']}</span>
   {flow}
   {ticket if VARIANT in ("a","c") else ""}
 </div></section>
 """
     # --- Ecosistema ---
     n = x["eco_n"]; e = x["eco_e"]
-    SEC["ECO"] = f"""<section class="block eco-s"><div class="wrap">
+    E = ECO[k]
+    def lg(grp): return "".join(f'<li title="{b[1]}">{logo_of(b[0])}</li>' for b in BRANDS if b[3] in grp)
+    caps = "".join(f'<li class="xp{" open" if i==0 else ""}" style="--k:{i}"><button type="button" class="xpb" aria-expanded="{"true" if i==0 else "false"}"><img src="{r}assets/ilus/{ic}.svg" alt="" aria-hidden="true"><b>{h}</b><i class="xi" aria-hidden="true"></i></button><div class="xpc"><div><span>{d}</span></div></div></li>' for i,(ic,h,d) in enumerate(E["caps"]))
+    def card(title, desc, logos="", img=""):
+        im = f'<img class="cim" src="{r}assets/ilus/{img}.svg" alt="" aria-hidden="true">' if img else ""
+        return f'<article class="cn xp{" dest" if img else ""}"><button type="button" class="xpb" aria-expanded="false">{im}<b>{title}</b><i class="xi" aria-hidden="true"></i></button>{logos}<div class="xpc"><div><p>{desc}</p></div></div></article>'
+    def wire(lbl, cls): return f'<div class="wire {cls}" aria-hidden="true"><span class="wl">{lbl}</span><i class="wt"></i><i class="wd"></i><i class="wd d2"></i><i class="wd d3"></i></div>'
+    SEC["ECO"] = f"""<section class="block eco2"><div class="wrap">
   <span class="kicker">{x['eco_k']}</span>
   <h2>{x['eco_h']}</h2>
-  <div class="eco rv">
-    <div class="col in">
-      <div class="node"><b>{n[0][0]}</b><small>{n[0][1]}</small><span class="edge">{e[0]}</span></div>
-      <div class="node"><b>{n[1][0]}</b><small>{n[1][1]}</small><span class="edge">{e[1]}</span></div>
+  <p class="elead">{E['lead']}</p><span class="hint">{E['hint']}</span>
+  <div class="chain">
+    <div class="stg rv" style="--d:0"><span class="sn">{E['st'][0]}</span>
+      {card(E['fab'][0], E['fab'][1], f'<ul class="lg">{lg(("fab",))}</ul>')}
+      {card(E['op'][0], E['op'][1], f'<ul class="lg">{lg(("op","seg"))}</ul>')}
     </div>
-    <div class="link" aria-hidden="true"><i></i></div>
-    <div class="col core"><div class="node mdi">{LOGO}<small>{n[2][1]}</small></div></div>
-    <div class="link" aria-hidden="true"><i></i><span class="edge">{e[2]}</span></div>
-    <div class="col"><div class="node"><b>{n[3][0]}</b><small>{n[3][1]}</small></div></div>
-    <div class="link" aria-hidden="true"><i></i><span class="edge">{e[3]}</span></div>
-    <div class="col"><div class="node end"><b>{n[4][0]}</b><small>{n[4][1]}</small></div></div>
+    {wire(E['w1'],'w1')}
+    <div class="stg rv" style="--d:2"><span class="sn">{E['st'][1]}</span>
+      <article class="cn core">{FLUTE_CORE}<div class="cin">{LOGO}<small class="ctag">{E['core']}</small><ol class="caps">{caps}</ol><span class="where"><i></i>{E['where']}</span></div></article>
+    </div>
+    {wire(E['w2'],'w2')}
+    <div class="stg rv" style="--d:4"><span class="sn">{E['st'][2]}</span>
+      {card(E['user'][0], E['user'][1], img="celular")}
+      {card(E['baza'][0], E['baza'][1], img="bateria")}
+    </div>
   </div>
 </div></section>
 """
@@ -1512,8 +1677,7 @@ def page(k):
       <div class="panel2"><small>{x['hc_status']}</small><div class="row"><span>{x['map_base']}</span><b>{x['map_city']}</b></div><div class="row"><span>{x['hc_ops']}</span><b class="okb">● {x['hc_ok']}</b></div></div>
     </div>
   </div>
-  {tlog}
-</section>
+  </section>
 """
     order = VARIANTS[VARIANT]["order"]
     return HEAD.replace('<body>', f'<body class="v-{VARIANT}">',1) + "".join(SEC[x] for x in order) + SEC["FOOT"]
