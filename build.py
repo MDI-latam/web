@@ -45,13 +45,15 @@ COUNTRIES = [
    "partners":[],                                               # PENDIENTE: operadoras y marcas en Chile
    "photos":[]},                                                # PENDIENTE: fotos (pedir a Dani)
 ]
+# Ajuste óptico fino por marca (1 = sin ajuste). Assurant tiene letra fina y gris: se agranda un poco.
+LOGO_OPTICO = {"assurant": 1.22, "personal": 1.05, "samsung": 1.08}
 # Ilustraciones 3D granuladas (assets/ilus/, se generan con ilus/gen.py)
 FLOW_ILUS = ["caja","lupa","chip","escudo","celular"]               # una por paso del proceso
 METHOD_ILUS = {"precision":"engranaje","traza":"celular","talento":"escudo","circular":"bateria"}
 MARQUEE = {
-  "es": ["Solo celulares","Diagnóstico","Reparación","Logística","Técnicos certificados","Repuestos originales","Argentina","Chile"],
-  "en": ["Mobile phones only","Diagnostics","Repair","Logistics","Certified technicians","Original parts","Argentina","Chile"],
-  "zh": ["仅限手机","诊断","维修","物流","认证技术人员","原厂零件","阿根廷","智利"],
+  "es": ["Diagnóstico","Reparación","Logística","Técnicos certificados","Repuestos originales","Argentina","Chile"],
+  "en": ["Diagnostics","Repair","Logistics","Certified technicians","Original parts","Argentina","Chile"],
+  "zh": ["诊断","维修","物流","认证技术人员","原厂零件","阿根廷","智利"],
 }
 
 # La cadena de confianza: quién nos confía los equipos, qué hacemos y a dónde vuelven
@@ -65,7 +67,7 @@ ECO = {
    "caps":[("lupa","Diagnóstico","Con el protocolo de cada marca, antes de intervenir."),("chip","Reparación","Hasta nivel de placa, con repuestos originales."),("escudo","Control de calidad","Cada equipo se verifica antes de cerrar la orden."),("caja","Logística y trazabilidad","Del ingreso a la entrega, con historial auditable.")],
    "where":"Argentina · Chile",
    "user":("Usuario final","Recibe su celular funcionando, con historial de reparación y garantía de la marca."),
-   "baza":("BAZA eco","Los equipos recuperados vuelven al mercado como reacondicionados certificados por MDI."),
+   "brand":("Marcas y aseguradora","Reciben el cierre de cada orden con su historial completo, disponible para auditoría."),
  },
  "en": {"hint":"Tap each block to learn more","hint_flow":"Tap each step to see the details","lead":"How a phone reaches our lab, and how it gets back to its owner.",
    "st":["Origin","Operation","Destination"],
@@ -76,7 +78,7 @@ ECO = {
    "caps":[("lupa","Diagnostics","Following each brand's protocol, before any intervention."),("chip","Repair","Down to board level, with original parts."),("escudo","Quality control","Every device is verified before the order is closed."),("caja","Logistics and traceability","From intake to delivery, with an auditable record.")],
    "where":"Argentina · Chile",
    "user":("End user","Gets their phone back working, with a repair record and the brand's warranty."),
-   "baza":("BAZA eco","Recovered devices return to market as refurbished units certified by MDI."),
+   "brand":("Brands and insurer","Receive each closed order with its full record, available for audit."),
  },
  "zh": {"hint":"点击每个模块了解更多","hint_flow":"点击每个步骤查看详情","lead":"手机如何送达我们的实验室，又如何回到用户手中。",
    "st":["来源","运营","去向"],
@@ -87,7 +89,7 @@ ECO = {
    "caps":[("lupa","诊断","按照各品牌规程，先诊断后维修。"),("chip","维修","可至主板级，使用原厂零件。"),("escudo","质量检验","每台设备在工单关闭前均经检验。"),("caja","物流与追溯","从接收到交付，记录可审计。")],
    "where":"阿根廷 · 智利",
    "user":("终端用户","取回正常运行的手机，附维修记录与品牌保修。"),
-   "baza":("BAZA eco","回收设备经 MDI 认证后，作为认证翻新机重新上市。"),
+   "brand":("品牌与保险公司","收到每张已关闭工单及其完整记录，可供审计。"),
  },
 }
 # Fotos reales del laboratorio (galería "Laboratorios exclusivos")
@@ -147,7 +149,7 @@ T = {
   "stats": [(2,"","Países: Argentina y Chile"),(8,"","Marcas y socios"),(3,"","Laboratorios dedicados en Balboa 220"),(5,"","Pasos con trazabilidad")],
   "groups": {"fab":"Fabricantes","op":"Operadoras","seg":"Aseguradora"},
   "who_lead": "MDI no repara teléfonos. Sostiene la promesa de otras marcas.",
-  "who_p": "MDI Latam es la unidad de servicios técnicos del Grupo Baza — Powercase: laboratorios de diagnóstico, reparación y logística de celulares que funcionan como centro de servicio posventa oficial de los fabricantes, en Argentina y Chile, y como socio operativo de operadoras, aseguradoras y programas de protección.",
+  "who_p": "MDI Latam opera laboratorios de diagnóstico, reparación y logística de celulares que funcionan como centro de servicio posventa oficial de los fabricantes, en Argentina y Chile, y como socio operativo de operadoras, aseguradoras y programas de protección.",
   "is_t": "Qué somos", "isnot_t": "Qué no somos",
   "is_list": ["Partner oficial de los fabricantes: infraestructura técnica certificada para celulares.","Un operador B2B de diagnóstico, reparación y logística con trazabilidad total.","Un empleador técnico de referencia que forma y certifica talento."],
   "isnot_list": ["Un local de reparaciones de mostrador.","Un proveedor genérico intercambiable por precio.","Un taller: trabajamos en <a href=\"#laboratorio\">laboratorios exclusivos</a>."],
@@ -156,7 +158,7 @@ T = {
   "sec": ["Quiénes somos","Método","Proceso","Contacto"],
   "log_label": "Registro de ejemplo",
   "ficha_t": "Ficha técnica",
-  "ficha": [("Tipo","Partner oficial · Centro de servicio posventa"),("Servicios","Diagnóstico · Reparación · Logística de celulares"),("Grupo","Baza — Powercase"),("Países","Argentina · Chile"),("Fabricantes","Motorola · Samsung · Huawei · Honor · Xiaomi"),("Operadoras","Claro · Personal"),("Aseguradora","Assurant")],
+  "ficha": [("Tipo","Partner oficial · Centro de servicio posventa"),("Servicios","Diagnóstico · Reparación · Logística de celulares"),("Países","Argentina · Chile"),("Fabricantes","Motorola · Samsung · Huawei · Honor · Xiaomi"),("Operadoras","Claro · Personal"),("Aseguradora","Assurant")],
   "ds_cols": ["Código","Principio","Cómo se aplica","Evidencia"],
   "evidence": ["Protocolo de marca + control de calidad","Historial por equipo, auditable","Técnicos certificados por marca","Equipos que siguen funcionando"],
   "auth": "Estamos detrás de estas marcas",
@@ -220,7 +222,7 @@ T = {
   "stats": [(2,"","Countries: Argentina and Chile"),(8,"","Brands and partners"),(3,"","Dedicated labs at Balboa 220"),(5,"","Traceable steps")],
   "groups": {"fab":"Manufacturers","op":"Carriers","seg":"Insurer"},
   "who_lead": "We don't just repair phones. We uphold other brands' promises.",
-  "who_p": "MDI Latam is the technical services unit of Grupo Baza — Powercase: diagnostics, repair and logistics labs for mobile phones that operate as the manufacturers' official after-sales service center in Argentina and Chile, and as an operating partner for carriers, insurers and protection programs.",
+  "who_p": "MDI Latam runs diagnostics, repair and logistics labs for mobile phones that operate as the manufacturers' official after-sales service center in Argentina and Chile, and as an operating partner for carriers, insurers and protection programs.",
   "is_t": "What we are", "isnot_t": "What we're not",
   "is_list": ["The manufacturers' official partner: certified technical infrastructure for mobile phones.","A B2B operator for diagnostics, repair and logistics with full traceability.","A benchmark technical employer that trains and certifies talent."],
   "isnot_list": ["A walk-in repair shop.","A generic supplier chosen on price alone.","A workshop: we work in <a href=\"#lab\">dedicated labs</a>."],
@@ -229,7 +231,7 @@ T = {
   "sec": ["Who we are","Method","Process","Contact"],
   "log_label": "Sample log",
   "ficha_t": "Company sheet",
-  "ficha": [("Type","Official partner · After-sales service center"),("Services","Mobile phone diagnostics · Repair · Logistics"),("Group","Baza — Powercase"),("Countries","Argentina · Chile"),("Manufacturers","Motorola · Samsung · Huawei · Honor · Xiaomi"),("Carriers","Claro · Personal"),("Insurer","Assurant")],
+  "ficha": [("Type","Official partner · After-sales service center"),("Services","Mobile phone diagnostics · Repair · Logistics"),("Countries","Argentina · Chile"),("Manufacturers","Motorola · Samsung · Huawei · Honor · Xiaomi"),("Carriers","Claro · Personal"),("Insurer","Assurant")],
   "ds_cols": ["Code","Principle","How it's applied","Evidence"],
   "evidence": ["Brand protocol + quality control","Per-device record, auditable","Brand-certified technicians","Devices that keep working"],
   "auth": "We're behind these brands",
@@ -298,7 +300,7 @@ T["zh"] = {
   "stats": [(2,"","个国家：阿根廷与智利"),(8,"","个品牌与合作伙伴"),(3,"","个 Balboa 220 专属实验室"),(5,"","个可追溯步骤")],
   "groups": {"fab":"制造商","op":"运营商","seg":"保险公司"},
   "who_lead": "我们不只是维修手机，我们守护的是品牌的承诺。",
-  "who_p": "MDI Latam 是 Grupo Baza — Powercase 旗下的技术服务部门：专注手机诊断、维修与物流的实验室，在阿根廷和智利担任制造商的官方售后服务中心，也是运营商、保险公司和保障计划的运营合作伙伴。",
+  "who_p": "MDI Latam 运营专注手机诊断、维修与物流的实验室，在阿根廷和智利担任制造商的官方售后服务中心，也是运营商、保险公司和保障计划的运营合作伙伴。",
   "is_t": "我们是", "isnot_t": "我们不是",
   "is_list": ["制造商的官方合作伙伴：面向手机的认证技术基础设施。","提供诊断、维修与物流、全程可追溯的 B2B 运营商。","培养并认证技术人才的标杆雇主。"],
   "isnot_list": ["面向散客的维修门店。","只拼价格、可随意替换的普通供应商。","普通作坊：我们在<a href=\"#shiyanshi\">专属实验室</a>中工作。"],
@@ -307,7 +309,7 @@ T["zh"] = {
   "sec": ["关于我们","工作方法","服务流程","联系我们"],
   "log_label": "示例记录",
   "ficha_t": "企业档案",
-  "ficha": [("类型","官方合作伙伴 · 售后服务中心"),("服务","手机诊断 · 维修 · 物流"),("集团","Baza — Powercase"),("国家","阿根廷 · 智利"),("制造商","Motorola · Samsung · Huawei · Honor · Xiaomi"),("运营商","Claro · Personal"),("保险公司","Assurant")],
+  "ficha": [("类型","官方合作伙伴 · 售后服务中心"),("服务","手机诊断 · 维修 · 物流"),("国家","阿根廷 · 智利"),("制造商","Motorola · Samsung · Huawei · Honor · Xiaomi"),("运营商","Claro · Personal"),("保险公司","Assurant")],
   "ds_cols": ["编号","原则","如何执行","依据"],
   "evidence": ["品牌规程 + 质量检验","每台设备记录，可审计","品牌认证技术人员","持续运行的设备"],
   "auth": "我们是这些品牌背后的力量",
@@ -358,35 +360,35 @@ T["zh"] = {
 X = {
  "es": {"flow_k":"Diagrama del flujo","flow_h":"Recorrido de un equipo por la planta","flow_tags":["Ingreso","Banco de diagnóstico","Laboratorio","QA","Despacho"],
         "eco_k":"Ecosistema del grupo","eco_h":"La cadena de confianza",
-        "eco_n":[("Fabricantes de celulares","Motorola · Samsung · Huawei · Honor · Xiaomi"),("Operadoras y aseguradoras","Claro · Personal · Assurant"),("MDI Latam","Centro de servicio posventa oficial"),("BAZA eco","Reacondicionado certificado"),("Consumidor","Garantía real, no un eslogan")],
+        "eco_n":[("Fabricantes de celulares","Motorola · Samsung · Huawei · Honor · Xiaomi"),("Operadoras y aseguradoras","Claro · Personal · Assurant"),("MDI Latam","Centro de servicio posventa oficial"),("Consumidor","Garantía real, no un eslogan")],
         "eco_e":["certifican","delegan su posventa","certifica","entrega"],
         "map_k":"Cobertura","map_h":"Argentina y Chile","map_base":"Operación","map_city":"Buenos Aires, AR · Chile",
         "map_hint":"Elija un país para ver con quién trabajamos y nuestro laboratorio.","map_partners":"Con quién trabajamos","map_lab":"Laboratorio","map_addr":"Dirección",
         "map_pending":"A confirmar","map_soon":"Operamos en Chile. Escríbanos y le contamos cómo trabajamos allá y con qué marcas.","map_ops":"Operación en Chile","map_photos_pending":"Fotos del laboratorio a sumar","map_open":"Abrir en Google Maps",
         "countries":{"ar":"Argentina","cl":"Chile"},
-        "ban_fab":"Centro de servicio posventa oficial de","ban_op":"Servicio técnico para los clientes de","ban_seg":"Laboratorio dedicado para","ban_sub":"Solo celulares · Argentina y Chile",
+        "ban_fab":"Centro de servicio posventa oficial de","ban_op":"Servicio técnico para los clientes de","ban_seg":"Laboratorio dedicado para","ban_sub":"Argentina · Chile",
         "hb_k":"MDI Latam · Partner oficial de servicio posventa","hb_note":"Diagnóstico, reparación y logística con trazabilidad de punta a punta.",
         "hc_status":"Estado del sistema","hc_ops":"Operación","hc_ok":"Activa"},
  "en": {"flow_k":"Process flow","flow_h":"A device's route through the plant","flow_tags":["Intake","Diagnostic bench","Lab","QA","Dispatch"],
         "eco_k":"Group ecosystem","eco_h":"The chain of trust",
-        "eco_n":[("Phone manufacturers","Motorola · Samsung · Huawei · Honor · Xiaomi"),("Carriers and insurers","Claro · Personal · Assurant"),("MDI Latam","Official after-sales service center"),("BAZA eco","Certified refurbished"),("Consumer","A real warranty, not a slogan")],
+        "eco_n":[("Phone manufacturers","Motorola · Samsung · Huawei · Honor · Xiaomi"),("Carriers and insurers","Claro · Personal · Assurant"),("MDI Latam","Official after-sales service center"),("Consumer","A real warranty, not a slogan")],
         "eco_e":["certify","delegate after-sales","certifies","delivers"],
         "map_k":"Coverage","map_h":"Argentina and Chile","map_base":"Operations","map_city":"Buenos Aires, AR · Chile",
         "map_hint":"Choose a country to see who we work with and our lab.","map_partners":"Who we work with","map_lab":"Lab","map_addr":"Address",
         "map_pending":"To be confirmed","map_soon":"We operate in Chile. Write to us to learn how we work there and with which brands.","map_ops":"Operations in Chile","map_photos_pending":"Lab photos coming","map_open":"Open in Google Maps",
         "countries":{"ar":"Argentina","cl":"Chile"},
-        "ban_fab":"Official after-sales service center for","ban_op":"Technical service for customers of","ban_seg":"Dedicated lab for","ban_sub":"Mobile phones only · Argentina and Chile",
+        "ban_fab":"Official after-sales service center for","ban_op":"Technical service for customers of","ban_seg":"Dedicated lab for","ban_sub":"Argentina · Chile",
         "hb_k":"MDI Latam · Official after-sales service partner","hb_note":"Diagnostics, repair and logistics with end-to-end traceability.",
         "hc_status":"System status","hc_ops":"Operation","hc_ok":"Active"},
  "zh": {"flow_k":"流程图","flow_h":"设备在工厂中的流转路径","flow_tags":["接收","诊断台","实验室","质检","出库"],
         "eco_k":"集团生态","eco_h":"信任链",
-        "eco_n":[("手机制造商","Motorola · Samsung · Huawei · Honor · Xiaomi"),("运营商与保险公司","Claro · Personal · Assurant"),("MDI Latam","官方售后服务中心"),("BAZA eco","认证翻新"),("消费者","真正的保修，而非口号")],
+        "eco_n":[("手机制造商","Motorola · Samsung · Huawei · Honor · Xiaomi"),("运营商与保险公司","Claro · Personal · Assurant"),("MDI Latam","官方售后服务中心"),("消费者","真正的保修，而非口号")],
         "eco_e":["认证","委托售后","认证","交付"],
         "map_k":"覆盖范围","map_h":"阿根廷与智利","map_base":"运营","map_city":"布宜诺斯艾利斯 · 智利",
         "map_hint":"选择国家，查看我们的合作伙伴与实验室。","map_partners":"合作伙伴","map_lab":"实验室","map_addr":"地址",
         "map_pending":"待确认","map_soon":"我们在智利开展业务。欢迎联系我们，了解我们在当地的合作品牌与服务方式。","map_ops":"智利业务","map_photos_pending":"实验室照片即将补充","map_open":"在 Google 地图中打开",
         "countries":{"ar":"阿根廷","cl":"智利"},
-        "ban_fab":"官方售后服务中心","ban_op":"为以下运营商客户提供技术服务：","ban_seg":"专属实验室：","ban_sub":"仅限手机 · 阿根廷与智利",
+        "ban_fab":"官方售后服务中心","ban_op":"为以下运营商客户提供技术服务：","ban_seg":"专属实验室：","ban_sub":"阿根廷 · 智利",
         "hb_k":"MDI Latam · 官方售后服务合作伙伴","hb_note":"诊断、维修与物流，全程可追溯。",
         "hc_status":"系统状态","hc_ops":"运营","hc_ok":"运行中"},
 }
@@ -1307,6 +1309,17 @@ html[lang="zh-Hans"] .marq span{font-family:"Noto Sans SC",sans-serif}
   .js .gallery .g{clip-path:none}
   .sprog{display:none}
 }
+/* Marcas: tamaño óptico parejo y grilla alineada */
+.lgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 18px;align-items:center}
+.lgs li{height:28px;display:flex;align-items:center;justify-content:flex-start}
+.lgs img{height:calc(20px*var(--lf,1));max-width:100%;filter:brightness(0) invert(1);opacity:.72}
+.lgs .wm{font:600 15px/1 var(--sans);letter-spacing:-.01em;opacity:.72}
+.lgs .wm.sym{gap:7px}
+.lgs .wm.sym img{height:1.15em;filter:brightness(0) invert(1);opacity:1}
+.rw:hover .lgs img,.rw:hover .lgs .wm,.cpanel:hover .lgs img,.cpanel:hover .lgs .wm{opacity:.95}
+.proof .brands a{padding:0 10px}.proof .brands img{height:calc(23px*var(--lf,1));max-width:92%}.proof .brands .wm.sym{font-size:15px;gap:6px}
+.bl img{height:calc(30px*var(--lf,1))}
+@media (max-width:420px){.lgs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 """
 
 JS = r"""
@@ -1470,8 +1483,16 @@ def page(k):
     def logo_of(slug, cls=""):
         _, name, url, grp, col = BR[slug]
         for ext in ("svg","png"):
-            if (ROOT/"assets"/"marcas"/f"{slug}.{ext}").exists():
-                return f'<img class="{cls}" src="{r}assets/marcas/{slug}.{ext}" alt="{name}">'
+            fp = ROOT/"assets"/"marcas"/f"{slug}.{ext}"
+            if fp.exists():
+                # Tamaño óptico: todos los logos ocupan un área visual parecida, sin importar si son anchos o compactos
+                lf = 1.0
+                if ext == "svg":
+                    m = re.search(r'viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"', fp.read_text(encoding="utf-8"))
+                    if m:
+                        ar = float(m.group(1)) / float(m.group(2))
+                        lf = (4.0 / ar) ** 0.5 * LOGO_OPTICO.get(slug, 1.0)
+                return f'<img class="{cls}" src="{r}assets/marcas/{slug}.{ext}" alt="{name}" style="--lf:{lf:.3f}">'
         if (ROOT/"assets"/"marcas"/f"{slug}-simbolo.svg").exists():
             return f'<span class="wm sym {cls}" style="--bc:{col}"><img src="{r}assets/marcas/{slug}-simbolo.svg" alt="">{name}</span>'
         return f'<span class="wm {cls}" style="--bc:{col}">{name}</span>'
@@ -1558,7 +1579,7 @@ def page(k):
 <meta property="og:locale" content="{t['locale']}">
 <meta property="og:image" content="{SITE_URL}/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{r}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{r}assets/icon-180.png">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"MDI Latam","url":"{SITE_URL}/","logo":"{SITE_URL}/assets/icon-512.png","description":"{t['desc']}","parentOrganization":{{"@type":"Organization","name":"Grupo Baza — Powercase"}},"address":[{{"@type":"PostalAddress","streetAddress":"Balboa 220","addressLocality":"Buenos Aires","addressCountry":"AR"}},{{"@type":"PostalAddress","addressCountry":"CL"}}],"areaServed":["AR","CL"]}}</script>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"MDI Latam","url":"{SITE_URL}/","logo":"{SITE_URL}/assets/icon-512.png","description":"{t['desc']}","address":[{{"@type":"PostalAddress","streetAddress":"Balboa 220","addressLocality":"Buenos Aires","addressCountry":"AR"}},{{"@type":"PostalAddress","addressCountry":"CL"}}],"areaServed":["AR","CL"]}}</script>
 <meta name="theme-color" content="#13131C">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Martian+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -1759,7 +1780,7 @@ def page(k):
       </div></article>
       <article class="k3"><span class="kst">{E['st'][2]}</span>
         {row(E['user'][0], E['user'][1], ic="celular")}
-        {row(E['baza'][0], E['baza'][1], ic="bateria")}
+        {row(E['brand'][0], E['brand'][1], ic="escudo")}
       </article>
     </div>
   </div>
